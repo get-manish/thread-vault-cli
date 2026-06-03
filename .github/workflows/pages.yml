@@ -1,0 +1,76 @@
+name: Build Archive & Deploy Pages
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare public directory
+        run: |
+          mkdir -p public
+          rm -f public/thread-vault-cli.zip
+
+      - name: Build source archive
+        run: |
+          mkdir -p build/thread-vault-cli
+
+          rsync -av ./ build/thread-vault-cli/ \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='public' \
+            --exclude='build' \
+            --exclude='.venv' \
+            --exclude='venv' \
+            --exclude='env' \
+            --exclude='__pycache__' \
+            --exclude='.pytest_cache' \
+            --exclude='.mypy_cache' \
+            --exclude='.ruff_cache' \
+            --exclude='.tox' \
+            --exclude='.coverage' \
+            --exclude='htmlcov' \
+            --exclude='*.pyc' \
+            --exclude='*.pyo' \
+            --exclude='*.pyd'
+
+          cd build
+
+          zip -r ../public/thread-vault-cli.zip thread-vault-cli
+
+      - name: Verify archive
+        run: |
+          ls -lh public/
+          unzip -l public/thread-vault-cli.zip | head -50
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./public
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
