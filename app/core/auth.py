@@ -1,112 +1,223 @@
-"""core/auth.py — Auth coordinator: manual or strict pywebview GUI."""
+"""app/core/auth.py — Authentication: manual, playwright GUI, session validation.
+
+Playwright approach (replaces pywebview):
+  - Opens a headed Chromium window via playwright
+  - Runs in a background THREAD (playwright sync API is thread-safe)
+  - Does NOT block the Textual event loop
+  - Polls document.cookie every 800ms until sessionid appears
+  - Writes session to cache/session.json
+  - Works on Linux/macOS/Windows with one command: uv run playwright install chromium
+
+Session validation:
+  - On startup, if session.json exists, hit /api/v1/accounts/current_user/
+  - Success → show "Continue as @username" with Logout option
+  - Fail → clear session, prompt re-auth
+"""
 from __future__ import annotations
-import logging
+
 import threading
 import time
 from typing import Optional
 
-from app.core.models import Session
-from app.infra.cache import load_session, save_session
-
-logger = logging.getLogger("vault.auth")
-
-_JS_COOKIE_EXTRACT = """
-(function() {
-    try {
-        var c = document.cookie;
-        var sm = c.match(/sessionid=([^;]+)/);
-        var cm = c.match(/csrftoken=([^;]+)/);
-        return JSON.stringify({
-            sessionid: sm ? sm[1] : null,
-            csrftoken:  cm ? cm[1] : null
-        });
-    } catch(e) { return JSON.stringify({sessionid:null,csrftoken:null}); }
-})();
-"""
+from app.config.settings import (
+    BASE_URL, BROWSER_TIMEOUT_S, COOKIE_POLL_MS, LOGIN_URL
+)
+from app.core.cache import (
+    clear_session, load_session_raw, save_session_raw
+)
+from app.models.schemas import SessionModel
 
 
-def load_cached_session() -> Optional[Session]:
-    data = load_session()
+# ── Persistence ───────────────────────────────────────────────────────────────
+
+def load_cached_session() -> Optional[SessionModel]:
+    data = load_session_raw()
     if data and data.get("session_id"):
-        return Session(**data)
+        return SessionModel(**data)
     return None
 
 
-def manual_auth(session_str: str) -> Session:
-    """Validate and persist a raw sessionid string."""
-    session_str = session_str.strip()
-    if not session_str:
-        raise ValueError("Session ID cannot be empty.")
-    session = Session.from_session_id(session_str)
-    save_session(session.model_dump())
-    logger.info("Manual session persisted pk=%s", session.user_pk)
-    return session
+def persist_session(session: SessionModel) -> None:
+    save_session_raw(session.model_dump())
 
 
-def gui_auth() -> Session:
+def logout() -> None:
+    clear_session()
+
+
+# ── Session validation ────────────────────────────────────────────
+
+# Lightweight probe URL: first inbox page only.
+# Using inbox (not /accounts/current_user/) confirms the session can
+# actually retrieve DMs — not just that auth cookies are structurally valid.
+_INBOX_PROBE = f"{BASE_URL}/api/v1/direct_v2/inbox/?limit=1"
+
+
+async def validate_session(session: SessionModel) -> Optional[SessionModel]:
     """
-    Open pywebview window, poll for Instagram session cookie.
-    Hard-fails if pywebview is not installed — NO fallback.
+    Validate by probing the inbox API (first page, limit=1).
+
+    This is more reliable than hitting /accounts/current_user/ because:
+      - It confirms the session can actually fetch message data.
+      - It avoids URL-based validation that may return stale cached responses.
+      - It is lightweight (single request, minimal payload).
+
+    Returns an enriched SessionModel (with username if discoverable) on success,
+    or None if the session is expired / revoked.
     """
+    from app.core.http import IGHttpClient
     try:
-        import webview  # type: ignore
-    except ImportError:
-        raise ImportError(
-            "\n[GUI AUTH] pywebview is not installed.\n"
-            "Install it with:\n\n"
-            "    uv sync --extra gui\n\n"
-            "Then re-run the application."
+        async with IGHttpClient(session.session_id, session.user_pk) as client:
+            data = await client.get(_INBOX_PROBE)
+
+            # A dead session returns {"status": "fail"} or triggers SessionExpiredError
+            # (caught by the client and normalised to {"status": "fail"}).
+            if data.get("status") == "fail" or "inbox" not in data:
+                return None
+
+            # Try to extract username + pk from the viewer field.
+            # The inbox response includes a "viewer" block with account info.
+            viewer   = data.get("viewer") or {}
+            username = viewer.get("username", session.username or "")
+            user_pk  = str(viewer.get("pk") or session.user_pk)
+
+            return SessionModel(
+                session_id=session.session_id,
+                csrf_token=session.csrf_token,
+                user_pk   =user_pk,
+                username  =username,
+            )
+    except Exception:
+        return None
+
+
+# ── Manual login ──────────────────────────────────────────────────────────────
+
+def manual_login(raw: str) -> SessionModel:
+    sid = raw.strip()
+    if not sid:
+        raise ValueError("sessionid cannot be empty.")
+    s = SessionModel.from_sid(sid)
+    persist_session(s)
+    return s
+
+
+# ── Playwright GUI login ───────────────────────────────────────────────────────
+
+class _PlaywrightLogin:
+    """
+    Opens a headed Chromium window via playwright sync API.
+    Runs in a background thread — never blocks the Textual event loop.
+    """
+
+    def __init__(self) -> None:
+        self.session: Optional[SessionModel] = None
+        self.error  : Optional[str]          = None
+        self._done  = threading.Event()
+
+    def run_in_thread(self) -> None:
+        t = threading.Thread(target=self._run, daemon=True)
+        t.start()
+
+    def wait(self, timeout: float = BROWSER_TIMEOUT_S + 5) -> bool:
+        """Block caller thread until done or timeout. Returns True on success."""
+        return self._done.wait(timeout=timeout) and self.session is not None
+
+    def _run(self) -> None:
+        try:
+            self.session = _do_playwright_login()
+        except Exception as exc:
+            self.error = str(exc)
+        finally:
+            self._done.set()
+
+
+def _do_playwright_login() -> SessionModel:
+    """
+    Core playwright login flow.
+    Opens Chromium headed, waits for sessionid cookie, returns session.
+    Raises on timeout or missing playwright browser.
+    """
+    from playwright.sync_api import sync_playwright, TimeoutError as PWTimeout
+
+    with sync_playwright() as pw:
+        try:
+            browser = pw.chromium.launch(
+                headless=False,
+                args=[
+                    "--no-sandbox",
+                    "--disable-dev-shm-usage",
+                    "--window-size=480,720",
+                    "--window-position=720,180",
+                ],
+            )
+        except Exception as exc:
+            if "Executable doesn't exist" in str(exc) or "not found" in str(exc).lower():
+                raise RuntimeError(
+                    "Playwright browser not installed.\n"
+                    "Run:  uv run playwright install chromium"
+                ) from exc
+            raise
+
+        context = browser.new_context(
+            user_agent=(
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                "AppleWebKit/537.36 Chrome/121 Safari/537.36"
+            ),
+            viewport={"width": 480, "height": 700},
         )
+        page = context.new_page()
 
-    result: dict[str, Optional[str]] = {"sessionid": None, "csrftoken": None}
-    stop_event = threading.Event()
-    window_ref: list = []
+        # Navigate to login
+        page.goto(LOGIN_URL, wait_until="domcontentloaded")
 
-    def _poll(window) -> None:
-        deadline = time.time() + 300  # 5 min max
-        while time.time() < deadline and not stop_event.is_set():
+        session_id : Optional[str] = None
+        csrf_token : str           = ""
+        deadline   = time.time() + BROWSER_TIMEOUT_S
+
+        while time.time() < deadline:
+            # Check if browser was closed by user
+            if browser.is_connected() is False:
+                break
+
             try:
-                import json as _json
-                raw = window.evaluate_js(_JS_COOKIE_EXTRACT)
-                if raw:
-                    data = _json.loads(raw)
-                    if data.get("sessionid"):
-                        result.update(data)
-                        stop_event.set()
-                        window.destroy()
-                        return
-            except Exception as exc:
-                logger.debug("WebView poll error: %s", exc)
-            time.sleep(1.0)
-        stop_event.set()
+                cookies = context.cookies()
+            except Exception:
+                break
 
-    def _on_loaded():
-        if window_ref:
-            t = threading.Thread(target=_poll, args=(window_ref[0],), daemon=True)
-            t.start()
+            for c in cookies:
+                if c["name"] == "sessionid" and c["value"]:
+                    session_id = c["value"]
+                if c["name"] == "csrftoken" and c["value"]:
+                    csrf_token = c["value"]
 
-    window = webview.create_window(
-        "THREAD-VAULT AUTH — Instagram Login",
-        "https://www.instagram.com/accounts/login/",
-        width=540, height=720, resizable=False,
-    )
-    window_ref.append(window)
-    window.events.loaded += _on_loaded
+            if session_id:
+                break
 
-    webview.start()  # blocks until window closes
+            time.sleep(COOKIE_POLL_MS / 1000)
 
-    if not result["sessionid"]:
+        try:
+            browser.close()
+        except Exception:
+            pass
+
+    if not session_id:
         raise RuntimeError(
-            "GUI authentication failed — no session cookie captured.\n"
-            "Please log in fully before the window closes."
+            "No session cookie captured. "
+            "Did you log in before closing the browser window?"
         )
 
-    session = Session(
-        session_id=result["sessionid"],
-        csrf_token=result.get("csrftoken") or "",
-        user_pk=(result["sessionid"].split(":")[0]
-                 if ":" in result["sessionid"] else ""),
+    s = SessionModel(
+        session_id=session_id,
+        csrf_token=csrf_token,
+        user_pk   =session_id.split(":")[0] if ":" in session_id else "",
     )
-    save_session(session.model_dump())
-    logger.info("GUI session persisted pk=%s", session.user_pk)
-    return session
+    persist_session(s)
+    return s
+
+
+def start_gui_login() -> _PlaywrightLogin:
+    """Launch GUI login in background thread. Returns handle to check status."""
+    login = _PlaywrightLogin()
+    login.run_in_thread()
+    return login
