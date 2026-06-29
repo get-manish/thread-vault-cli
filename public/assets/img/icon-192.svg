@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <rect width="192" height="192" fill="#020508"/>
+  <rect x="8" y="8" width="176" height="176" rx="24" fill="#0a1520" stroke="#00e5c8" stroke-width="2"/>
+  <text x="96" y="72" font-family="monospace" font-size="44" fill="#00e5c8" text-anchor="middle" dominant-baseline="middle">◈</text>
+  <text x="96" y="118" font-family="monospace" font-size="13" fill="#00e5c8" text-anchor="middle" letter-spacing="2">THREAD</text>
+  <text x="96" y="138" font-family="monospace" font-size="13" fill="#8ba8b5" text-anchor="middle" letter-spacing="2">VAULT</text>
+</svg>
