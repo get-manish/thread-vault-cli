@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Thread Vault CLI Privacy & Security — how credentials are stored, data isolation, and best practices.">
+  <meta name="theme-color" content="#00e5c8">
+
+  <!-- Favicons and PWA Icons -->
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Privacy & Security Policy — Thread Vault CLI Docs">
+  <meta property="og:description"
+    content="Read about Thread Vault's offline-first local SQLite design, zero-persistence data isolation lifecycle, and absolute privacy model.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://grep-many.github.io/thread-vault-cli/docs/privacy.html">
+  <meta property="og:image" content="https://grep-many.github.io/thread-vault-cli/assets/img/icon-512.png">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://grep-many.github.io/thread-vault-cli/docs/privacy.html">
+
+  <title>Privacy & Security — Thread Vault CLI Docs</title>
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="manifest" href="../manifest.json">
+</head>
+
+<body>
+  <div class="scanline" aria-hidden="true"></div>
+
+  <nav class="nav" role="navigation">
+    <div class="nav-inner">
+      <a class="nav-logo" href="../index.html">◈ THREAD VAULT CLI</a>
+      <div class="nav-links">
+        <a href="../index.html#features">Features</a>
+        <a href="quickstart.html">Quickstart</a>
+        <a href="authentication.html">Auth</a>
+        <a href="usage.html">Usage</a>
+        <a href="faq.html">FAQ</a>
+        <a href="platform-setup.html">Setup</a>
+      </div>
+            <button class="nav-hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-drawer">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <a class="nav-cta" href="../downloads.html">⬇ Download</a>
+    </div>
+  </nav>
+  <nav class="nav-drawer" id="nav-drawer" aria-label="Mobile navigation">
+        <a href="../index.html#features">Features</a>
+        <a href="quickstart.html">Quickstart</a>
+        <a href="authentication.html">Auth</a>
+        <a href="usage.html">Usage</a>
+        <a href="faq.html">FAQ</a>
+        <a href="platform-setup.html">Setup</a>
+        <a href="../downloads.html" class="nav-drawer-cta">⬇ Download</a>
+  </nav>
+
+  <div style="padding-top:64px;">
+    <section style="padding-top:4rem;">
+      <div class="section-inner" style="max-width:860px;">
+        <div class="breadcrumb" style="margin-bottom:1rem;"><a href="../index.html">Home</a> › <a href="#">Docs</a> ›
+          Privacy &amp; Security</div>
+
+        <h1
+          style="font-family:var(--font-ui);font-size:2.4rem;font-weight:700;color:var(--text-bright);margin-bottom:1rem;">
+          Privacy &amp; <span style="color:var(--cyan)">Security</span>
+        </h1>
+        <p style="font-size:1rem;color:var(--text-mid);line-height:1.8;margin-bottom:2.5rem;">
+          Thread Vault CLI was built with privacy as a primary design constraint. This page documents exactly what data
+          is stored, where, and when it is deleted.
+        </p>
+
+        <!-- Core guarantees -->
+        <h2 style="font-family:var(--font-ui);font-size:1.5rem;font-weight:700;color:var(--cyan);margin-bottom:1.5rem;">
+          Core Privacy Guarantees</h2>
+        <div class="cards-grid" style="margin-bottom:2.5rem;">
+          <div class="card reveal" style="border-color:rgba(46,213,115,0.2);">
+            <span class="card-icon">🏠</span>
+            <h3 class="card-title">100% Local Storage</h3>
+            <p class="card-desc">All scraped data is stored in <code>data/vault.db</code> on your local machine. No data
+              leaves your device during scraping or unsending operations — only direct API calls to Instagram.</p>
+          </div>
+          <div class="card reveal" style="border-color:rgba(46,213,115,0.2);">
+            <span class="card-icon">🧹</span>
+            <h3 class="card-title">Zero Persistence Policy</h3>
+            <p class="card-desc">All scraped message rows, pagination cursors, session credentials, and thread cache are
+              deleted automatically upon logout or Scrape Dashboard exit. This is a hard-coded behavior, not a setting.
+            </p>
+          </div>
+          <div class="card reveal" style="border-color:rgba(46,213,115,0.2);">
+            <span class="card-icon">🚫</span>
+            <h3 class="card-title">No Telemetry</h3>
+            <p class="card-desc">Thread Vault CLI contains zero analytics, telemetry, tracking pixels, or error
+              reporting calls. The only outbound HTTP requests are to <code>www.instagram.com</code> — verifiable in
+              <code>app/core/http.py</code>.</p>
+          </div>
+          <div class="card reveal" style="border-color:rgba(46,213,115,0.2);">
+            <span class="card-icon">🔑</span>
+            <h3 class="card-title">No Password Handling</h3>
+            <p class="card-desc">Thread Vault never asks for, intercepts, or stores your Instagram password. Login
+              happens in a standard Chromium browser window pointed at <code>instagram.com/accounts/login/</code> —
+              identical to logging in normally.</p>
+          </div>
+          <div class="card reveal" style="border-color:rgba(46,213,115,0.2);">
+            <span class="card-icon">📖</span>
+            <h3 class="card-title">Open Source — Auditable</h3>
+            <p class="card-desc">Thread Vault is MIT-licensed open source. Every line of code is available for review in
+              the repository. You can verify exactly what data is stored, what network requests are made, and how the
+              purge lifecycle works.</p>
+          </div>
+          <div class="card reveal" style="border-color:rgba(46,213,115,0.2);">
+            <span class="card-icon">🔒</span>
+            <h3 class="card-title">Atomic File I/O</h3>
+            <p class="card-desc">Session credentials are written atomically via temp-file swap in
+              <code>app/core/cache.py</code>. This prevents partial writes that could expose truncated credential data
+              if the process is killed mid-write.</p>
+          </div>
+        </div>
+
+        <!-- What is stored -->
+        <h2 style="font-family:var(--font-ui);font-size:1.5rem;font-weight:700;color:var(--cyan);margin-bottom:1rem;">
+          What Is Stored On Disk</h2>
+        <div class="code-block reveal">
+          <div class="code-header"><span>FILE INVENTORY</span></div>
+          <div class="code-body"><span class="cmd-comment">cache/session.json — Created on login, deleted on
+              logout</span>
+            {
+            "session_id": "...", <span class="cmd-comment">// Instagram sessionid cookie</span>
+            "csrf_token": "...", <span class="cmd-comment">// csrftoken cookie</span>
+            "user_pk": "...", <span class="cmd-comment">// Numeric user ID</span>
+            "username": "..." <span class="cmd-comment">// Display username</span>
+            }
+
+            <span class="cmd-comment">cache/inbox_cache.json — Thread directory listing, deleted on logout</span>
+            [{ "thread_id": "...", "thread_title": "...", "users": [...], ... }]
+
+            <span class="cmd-comment">data/vault.db — SQLite database</span>
+            <span class="cmd-comment"> threads table — Persists between sessions (no message content)</span>
+            <span class="cmd-comment"> scraped_messages — Deleted on dashboard exit</span>
+            <span class="cmd-comment"> scrape_progress — Deleted on dashboard exit</span>
+            <span class="cmd-comment"> unsend_progress — Deleted on dashboard exit</span>
+          </div>
+        </div>
+
+        <!-- Network calls -->
+        <h2 style="font-family:var(--font-ui);font-size:1.5rem;font-weight:700;color:var(--cyan);margin:2.5rem 0 1rem;">
+          Network Requests Made</h2>
+        <p style="font-size:0.9rem;color:var(--text-mid);line-height:1.8;margin-bottom:1.25rem;">Thread Vault makes
+          outbound requests <strong>exclusively</strong> to <code>www.instagram.com</code>. Here is the complete list of
+          endpoints used:</p>
+
+        <div class="code-block reveal">
+          <div class="code-header"><span>ENDPOINTS — app/core/auth.py + pipeline.py</span></div>
+          <div class="code-body"><span class="cmd-comment"># Session validation (startup probe)</span>
+            GET https://www.instagram.com/api/v1/direct_v2/inbox/?limit=1
+
+            <span class="cmd-comment"># Thread directory (Explorer screen)</span>
+            GET https://www.instagram.com/api/v1/direct_v2/inbox/?...
+
+            <span class="cmd-comment"># Thread message scraping</span>
+            GET https://www.instagram.com/api/v1/direct_v2/threads/{thread_id}/?cursor=...
+
+            <span class="cmd-comment"># Message unsend</span>
+            POST https://www.instagram.com/api/v1/direct_v2/threads/{thread_id}/items/{item_id}/delete/
+
+            <span class="cmd-comment"># Browser login (Playwright — navigates to standard login page)</span>
+            GET https://www.instagram.com/accounts/login/
+          </div>
+        </div>
+
+        <!-- Best practices -->
+        <h2 style="font-family:var(--font-ui);font-size:1.5rem;font-weight:700;color:var(--cyan);margin:2.5rem 0 1rem;">
+          Best Practices</h2>
+        <div class="steps reveal">
+          <div class="step">
+            <div class="step-num">01</div>
+            <div class="step-content">
+              <div class="step-title">Run on your own machine only</div>
+              <div class="step-desc">Do not run Thread Vault CLI on shared or untrusted computers. The session file at
+                <code>cache/session.json</code> grants full Instagram access to whoever can read it.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">02</div>
+            <div class="step-content">
+              <div class="step-title">Restrict file permissions on sensitive files</div>
+              <div class="step-desc">On Linux/macOS, restrict the cache directory: <code>chmod 700 cache/</code>. This
+                prevents other system users from reading your session file.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">03</div>
+            <div class="step-content">
+              <div class="step-title">Use Browser Login on shared networks</div>
+              <div class="step-desc">Avoid pasting your Session ID in environments where screen content may be recorded
+                (e.g., screen sharing, remote desktop). Browser Login doesn't expose the cookie visually.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">04</div>
+            <div class="step-content">
+              <div class="step-title">Export data before exiting if needed</div>
+              <div class="step-desc">Remember that all scraped data is permanently deleted on dashboard exit. If you
+                need records, export from SQLite using the CLI commands in the <a href="usage.html#export"
+                  style="color:var(--cyan)">Usage Guide</a> before closing the session.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">05</div>
+            <div class="step-content">
+              <div class="step-title">Review the source code before use</div>
+              <div class="step-desc">Thread Vault is open source. Review <code>app/core/http.py</code> to audit network
+                calls, <code>app/core/cache.py</code> for credential storage, and <code>app/core/db.py</code> for the
+                purge lifecycle before trusting any CLI tool with your account session.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="privacy-box reveal" style="margin-top:2rem;">
+          <span class="privacy-icon">⚖️</span>
+          <div class="privacy-text">
+            <strong>Disclaimer:</strong> Thread Vault CLI is provided as-is under the MIT License. Using automated tools
+            to interact with Instagram may violate Instagram's Terms of Service. Users are responsible for their own
+            use. Review Instagram's Terms before proceeding.
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">◈ THREAD VAULT CLI v1.0.0</div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="quickstart.html">Quickstart</a>
+        <a href="authentication.html">Auth</a>
+        <a href="usage.html">Usage</a>
+        <a href="faq.html">FAQ</a>
+      </div>
+      <div class="footer-meta">MIT LICENSE</div>
+    </div>
+  </footer>
+  <script src="../assets/js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Thread Vault CLI authentication guide — Browser Login with Playwright and Session ID manual entry.">
+  <meta name="theme-color" content="#00e5c8">
+
+  <!-- Favicons and PWA Icons -->
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Authentication — Thread Vault CLI Docs">
+  <meta property="og:description"
+    content="Detailed guide for Playwright-based Browser Login and manual Session ID cookie capture for secure Instagram DM control.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://grep-many.github.io/thread-vault-cli/docs/authentication.html">
+  <meta property="og:image" content="https://grep-many.github.io/thread-vault-cli/assets/img/icon-512.png">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://grep-many.github.io/thread-vault-cli/docs/authentication.html">
+
+  <title>Authentication — Thread Vault CLI Docs</title>
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="manifest" href="../manifest.json">
+</head>
+
+<body>
+  <div class="scanline" aria-hidden="true"></div>
+
+  <nav class="nav" role="navigation">
+    <div class="nav-inner">
+      <a class="nav-logo" href="../index.html">◈ THREAD VAULT CLI</a>
+      <div class="nav-links">
+        <a href="../index.html#features">Features</a>
+        <a href="../index.html#modes">Modes</a>
+        <a href="quickstart.html">Quickstart</a>
+        <a href="authentication.html">Auth</a>
+        <a href="usage.html">Usage</a>
+        <a href="faq.html">FAQ</a>
+        <a href="platform-setup.html">Setup</a>
+      </div>
+            <button class="nav-hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-drawer">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <a class="nav-cta" href="../downloads.html">⬇ Download</a>
+    </div>
+  </nav>
+  <nav class="nav-drawer" id="nav-drawer" aria-label="Mobile navigation">
+        <a href="../index.html#features">Features</a>
+        <a href="../index.html#modes">Modes</a>
+        <a href="quickstart.html">Quickstart</a>
+        <a href="authentication.html">Auth</a>
+        <a href="usage.html">Usage</a>
+        <a href="faq.html">FAQ</a>
+        <a href="platform-setup.html">Setup</a>
+        <a href="../downloads.html" class="nav-drawer-cta">⬇ Download</a>
+  </nav>
+
+  <div style="padding-top:64px;">
+    <section style="padding-top:4rem;">
+      <div class="section-inner" style="max-width:860px;">
+        <div class="breadcrumb" style="margin-bottom:1rem;"><a href="../index.html">Home</a> › <a href="#">Docs</a> ›
+          Authentication</div>
+
+        <h1
+          style="font-family:var(--font-ui);font-size:2.4rem;font-weight:700;color:var(--text-bright);margin-bottom:1rem;">
+          Authentication <span style="color:var(--cyan)">Methods</span>
+        </h1>
+        <p style="font-size:1rem;color:var(--text-mid);line-height:1.8;margin-bottom:2.5rem;">
+          Thread Vault CLI supports two authentication paths. Both write credentials to the same local
+          <code>cache/session.json</code> file using atomic file I/O. Sessions are validated against the Instagram inbox
+          API on every startup.
+        </p>
+
+        <!-- Method A -->
+        <h2 style="font-family:var(--font-ui);font-size:1.5rem;font-weight:700;color:var(--cyan);margin-bottom:1rem;"
+          id="browser-login">
+          Method A — Browser Login (Playwright)
+        </h2>
+        <p style="font-size:0.9rem;color:var(--text-mid);line-height:1.8;margin-bottom:1.5rem;">
+          The recommended method. Press <kbd class="kb-key">A</kbd> on the Auth Screen (or click <strong>Launch
+            Browser</strong>). Thread Vault opens a headed Chromium window sized 480×720px. Log in to Instagram normally
+          — including 2FA if enabled.
+        </p>
+
+        <div class="cards-grid" style="grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem;">
+          <div class="card">
+            <span class="card-icon">🔄</span>
+            <h3 class="card-title">Automatic Cookie Capture</h3>
+            <p class="card-desc">A background thread polls the browser context for <code>sessionid</code> and
+              <code>csrftoken</code> cookies every 800ms. As soon as both are detected, the browser closes
+              automatically.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">🧵</span>
+            <h3 class="card-title">Non-blocking Thread</h3>
+            <p class="card-desc">Playwright's sync API runs in a dedicated background thread. The Textual event loop
+              continues running — the TUI remains responsive during the entire login process.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">⏱</span>
+            <h3 class="card-title">5-Minute Timeout</h3>
+            <p class="card-desc">You have 300 seconds (5 minutes) to complete the Instagram login flow before the
+              browser session times out. This is generous enough for 2FA and CAPTCHA scenarios.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">💾</span>
+            <h3 class="card-title">Atomic Write</h3>
+            <p class="card-desc">Captured cookies are written to <code>cache/session.json</code> atomically via a
+              temp-file swap — preventing corruption if the process is interrupted mid-write.</p>
+          </div>
+        </div>
+
+        <div class="code-block reveal">
+          <div class="code-header"><span>WHAT GETS CAPTURED</span></div>
+          <div class="code-body"><span class="cmd-comment"># cache/session.json schema</span>
+            {
+            <span class="cmd-string">"session_id"</span>: <span
+              class="cmd-string">"&lt;your_session_id_cookie&gt;"</span>,
+            <span class="cmd-string">"csrf_token"</span>: <span class="cmd-string">"&lt;csrftoken_cookie&gt;"</span>,
+            <span class="cmd-string">"user_pk"</span>: <span
+              class="cmd-string">"&lt;extracted_from_session_id&gt;"</span>,
+            <span class="cmd-string">"username"</span>: <span
+              class="cmd-string">"&lt;populated_after_inbox_validation&gt;"</span>
+            }
+          </div>
+        </div>
+
+        <div class="warn-box reveal">
+          <span>⚠</span>
+          <div>
+            <strong style="color:var(--amber)">Prerequisite:</strong> Browser Login requires Playwright + Chromium
+            installed. Run <code>uv run playwright install --with-deps chromium</code> once before using this method. If
+            the binary is missing, Thread Vault will show an error with the exact command to run.
+          </div>
+        </div>
+
+        <!-- Method B -->
+        <h2 style="font-family:var(--font-ui);font-size:1.5rem;font-weight:700;color:var(--cyan);margin:3rem 0 1rem;"
+          id="session-id">
+          Method B — Session ID Manual Entry
+        </h2>
+        <p style="font-size:0.9rem;color:var(--text-mid);line-height:1.8;margin-bottom:1.5rem;">
+          Press <kbd class="kb-key">B</kbd> (or click <strong>Paste Session ID</strong>). A text input appears — paste
+          your raw <code>sessionid</code> cookie value and press Enter. No browser required.
+        </p>
+
+        <h3
+          style="font-family:var(--font-ui);font-size:1.1rem;font-weight:600;color:var(--text-bright);margin-bottom:1rem;">
+          How to find your session ID</h3>
+
+        <div class="steps" style="margin-bottom:2rem;">
+          <div class="step">
+            <div class="step-num">01</div>
+            <div class="step-content">
+              <div class="step-title">Open Instagram in your browser</div>
+              <div class="step-desc">Navigate to <strong>instagram.com</strong> and ensure you're logged in.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">02</div>
+            <div class="step-content">
+              <div class="step-title">Open DevTools</div>
+              <div class="step-desc">Press <kbd class="kb-key">F12</kbd> (Windows/Linux) or <kbd
+                  class="kb-key">Cmd+Option+I</kbd> (macOS) to open browser DevTools.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">03</div>
+            <div class="step-content">
+              <div class="step-title">Navigate to Application → Cookies</div>
+              <div class="step-desc">Click the <strong>Application</strong> tab → expand <strong>Cookies</strong> →
+                click <code>https://www.instagram.com</code>.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">04</div>
+            <div class="step-content">
+              <div class="step-title">Copy the sessionid value</div>
+              <div class="step-desc">Find the row with <strong>Name: sessionid</strong>. Copy the <strong>Value</strong>
+                column — it looks like <code>12345678%3AaBcDeFgHiJkLmNoP%3A12</code>.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="warn-box reveal">
+          <span>⚠</span>
+          <div>
+            <strong style="color:var(--amber)">Security:</strong> Your <code>sessionid</code> cookie grants full access
+            to your Instagram account. Never share it. Thread Vault stores it only in <code>cache/session.json</code> on
+            your local filesystem and never transmits it to any server other than <code>www.instagram.com</code>.
+          </div>
+        </div>
+
+        <!-- Session Validation -->
+        <h2 style="font-family:var(--font-ui);font-size:1.5rem;font-weight:700;color:var(--cyan);margin:3rem 0 1rem;"
+          id="validation">
+          Session Validation
+        </h2>
+        <p style="font-size:0.9rem;color:var(--text-mid);line-height:1.8;margin-bottom:1.5rem;">
+          Every startup, Thread Vault validates the cached session by probing the Instagram inbox API
+          (<code>/api/v1/direct_v2/inbox/?limit=1</code>). This is more reliable than hitting the profile endpoint
+          because it confirms the session can actually fetch DM data.
+        </p>
+
+        <div class="two-col">
+          <div class="card reveal">
+            <span class="card-icon">✅</span>
+            <h3 class="card-title">Validation Success</h3>
+            <p class="card-desc">The startup screen shows <em>"Continue as @username"</em> with a Logout option. The
+              username and user PK are extracted from the inbox API's <code>viewer</code> field and stored in the
+              session model.</p>
+          </div>
+          <div class="card reveal">
+            <span class="card-icon">❌</span>
+            <h3 class="card-title">Validation Failure</h3>
+            <p class="card-desc">If the probe returns <code>{"status": "fail"}</code> or raises an exception, the cached
+              session file is deleted and the Auth Screen is shown. No stale credentials persist.</p>
+          </div>
+        </div>
+
+        <!-- Logout -->
+        <h2 style="font-family:var(--font-ui);font-size:1.5rem;font-weight:700;color:var(--cyan);margin:3rem 0 1rem;">
+          Logout</h2>
+        <p style="font-size:0.9rem;color:var(--text-mid);line-height:1.8;margin-bottom:1rem;">
+          From the startup screen (if a valid session is found), click <strong>Logout</strong> or press the associated
+          key. This calls <code>clear_session()</code> which deletes <code>cache/session.json</code>. The full Session
+          Data Isolation purge also runs — clearing all scraped messages, cursor state, and thread cache from disk.
+        </p>
+
+        <div class="privacy-box reveal">
+          <span class="privacy-icon">🔒</span>
+          <div class="privacy-text">
+            <strong>What's stored:</strong> <code>cache/session.json</code> contains your session ID, CSRF token, user
+            PK, and username. <code>cache/inbox_cache.json</code> stores your thread directory listing for fast
+            re-loads. Both files are deleted on logout. No passwords are ever stored or requested by Thread Vault.
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">◈ THREAD VAULT CLI v1.0.0</div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="quickstart.html">Quickstart</a>
+        <a href="usage.html">Usage</a>
+        <a href="faq.html">FAQ</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+      <div class="footer-meta">MIT LICENSE</div>
+    </div>
+  </footer>
+  <script src="../assets/js/main.js"></script>
+</body>
+
+</html>

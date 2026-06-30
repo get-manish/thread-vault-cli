@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Thread Vault CLI Usage Guide — dashboard, pipeline, rate limiting, and data export.">
+  <meta name="theme-color" content="#00e5c8">
+
+  <!-- Favicons and PWA Icons -->
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Usage Guide — Thread Vault CLI Docs">
+  <meta property="og:description"
+    content="Complete operations reference — thread explorer, selection shortcuts, concurrent pipeline, and data export details.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://grep-many.github.io/thread-vault-cli/docs/usage.html">
+  <meta property="og:image" content="https://grep-many.github.io/thread-vault-cli/assets/img/icon-512.png">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://grep-many.github.io/thread-vault-cli/docs/usage.html">
+
+  <title>Usage Guide — Thread Vault CLI Docs</title>
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="manifest" href="../manifest.json">
+</head>
+
+<body>
+  <div class="scanline" aria-hidden="true"></div>
+
+  <nav class="nav" role="navigation">
+    <div class="nav-inner">
+      <a class="nav-logo" href="../index.html">◈ THREAD VAULT CLI</a>
+      <div class="nav-links">
+        <a href="../index.html#features">Features</a>
+        <a href="quickstart.html">Quickstart</a>
+        <a href="authentication.html">Auth</a>
+        <a href="usage.html">Usage</a>
+        <a href="faq.html">FAQ</a>
+        <a href="platform-setup.html">Setup</a>
+      </div>
+            <button class="nav-hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-drawer">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <a class="nav-cta" href="../downloads.html">⬇ Download</a>
+    </div>
+  </nav>
+  <nav class="nav-drawer" id="nav-drawer" aria-label="Mobile navigation">
+        <a href="../index.html#features">Features</a>
+        <a href="quickstart.html">Quickstart</a>
+        <a href="authentication.html">Auth</a>
+        <a href="usage.html">Usage</a>
+        <a href="faq.html">FAQ</a>
+        <a href="platform-setup.html">Setup</a>
+        <a href="../downloads.html" class="nav-drawer-cta">⬇ Download</a>
+  </nav>
+
+  <div style="padding-top:64px;">
+    <section style="padding-top:4rem;">
+      <div class="section-inner" style="max-width:860px;">
+        <div class="breadcrumb" style="margin-bottom:1rem;"><a href="../index.html">Home</a> › <a href="#">Docs</a> ›
+          Usage</div>
+
+        <h1
+          style="font-family:var(--font-ui);font-size:2.4rem;font-weight:700;color:var(--text-bright);margin-bottom:1rem;">
+          Usage <span style="color:var(--cyan)">Guide</span>
+        </h1>
+        <p style="font-size:1rem;color:var(--text-mid);line-height:1.8;margin-bottom:2.5rem;">
+          Complete reference for all Thread Vault CLI screens, controls, pipeline modes, rate limiting, and data
+          management.
+        </p>
+
+        <!-- Thread Explorer -->
+        <h2 style="font-family:var(--font-ui);font-size:1.5rem;font-weight:700;color:var(--cyan);margin-bottom:1rem;"
+          id="explorer">Thread Explorer Screen</h2>
+        <p style="font-size:0.9rem;color:var(--text-mid);line-height:1.8;margin-bottom:1.25rem;">
+          After authentication, the <strong>Thread Explorer</strong> displays all your Instagram DM conversations.
+          Threads are loaded from <code>cache/inbox_cache.json</code> on first load and ordered by
+          <code>last_activity_at</code> descending (most recent first).
+        </p>
+        <div class="cards-grid" style="grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2rem;">
+          <div class="card">
+            <span class="card-icon">🔍</span>
+            <h3 class="card-title">Search (<kbd class="kb-key" style="font-size:0.7rem;">ctrl+f</kbd>)</h3>
+            <p class="card-desc">Filter threads in real-time by title or participant username. The list updates
+              instantly as you type.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">🔄</span>
+            <h3 class="card-title">Reload (<kbd class="kb-key" style="font-size:0.7rem;">r</kbd>)</h3>
+            <p class="card-desc">Fetches a fresh thread listing directly from the Instagram inbox API and refreshes both
+              the display and the cache file.</p>
+          </div>
+        </div>
+
+        <!-- Thread Detail -->
+        <h2 style="font-family:var(--font-ui);font-size:1.5rem;font-weight:700;color:var(--cyan);margin:2.5rem 0 1rem;"
+          id="detail">Thread Detail Screen</h2>
+        <p style="font-size:0.9rem;color:var(--text-mid);line-height:1.8;margin-bottom:1.25rem;">
+          After selecting a thread, the <strong>Thread Detail</strong> screen presents the three scope modes. Each mode
+          is selectable with number keys <kbd class="kb-key">1</kbd>, <kbd class="kb-key">2</kbd>, or <kbd
+            class="kb-key">3</kbd>. Confirming the selection creates a <code>FilterSet</code> object and navigates to
+          the Scrape Dashboard.
+        </p>
+
+        <!-- Scrape Dashboard -->
+        <h2 style="font-family:var(--font-ui);font-size:1.5rem;font-weight:700;color:var(--cyan);margin:2.5rem 0 1rem;"
+          id="dashboard">Scrape Dashboard (ScrapeReviewScreen)</h2>
+        <p style="font-size:0.9rem;color:var(--text-mid);line-height:1.8;margin-bottom:1.5rem;">
+          The heart of Thread Vault. A multi-panel layout with target details, pipeline controls, a real-time message
+          table, activity log, queue monitor, and rate-limit countdown widget.
+        </p>
+
+        <div class="cards-grid" style="margin-bottom:2rem;">
+          <div class="card reveal">
+            <span class="card-icon">⚡</span>
+            <h3 class="card-title">Automatic Pipeline (<kbd class="kb-key" style="font-size:0.7rem;">P</kbd>)</h3>
+            <p class="card-desc">Starts both the scraper and unsend worker concurrently. The scraper pushes messages to
+              the <code>asyncio.Queue</code> while the unsend worker consumes and processes them in parallel — maximum
+              throughput.</p>
+          </div>
+          <div class="card reveal">
+            <span class="card-icon">⬇</span>
+            <h3 class="card-title">Manual Scrape (<kbd class="kb-key" style="font-size:0.7rem;">S</kbd>)</h3>
+            <p class="card-desc">Runs the scraper worker alone. Messages are fetched, written to SQLite, and added to
+              the table — but <strong>not</strong> unsent. Use when you want to inspect content before committing to
+              deletion.</p>
+          </div>
+          <div class="card reveal">
+            <span class="card-icon">⊗</span>
+            <h3 class="card-title">Manual Unsend (<kbd class="kb-key" style="font-size:0.7rem;">U</kbd>)</h3>
+            <p class="card-desc">Unsends only the messages currently checked (selected) in the table. Requires messages
+              to be scraped first. Useful for selective deletion after reviewing content.</p>
+          </div>
+          <div class="card reveal">
+            <span class="card-icon">✗</span>
+            <h3 class="card-title">Stop Pipeline</h3>
+            <p class="card-desc">Sets the stop flag — both workers check this flag at each iteration and exit cleanly.
+              Already-unsent messages are marked deleted in SQLite. The pipeline halts gracefully within the current
+              request cycle.</p>
+          </div>
+        </div>
+
+        <!-- Selection controls -->
+        <h3
+          style="font-family:var(--font-ui);font-size:1.1rem;font-weight:700;color:var(--text-bright);margin-bottom:0.75rem;">
+          Message Selection</h3>
+        <table class="kb-table reveal" style="margin-bottom:2rem;">
+          <thead>
+            <tr>
+              <th>Key</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><kbd class="kb-key">space</kbd></td>
+              <td>Toggle selection on highlighted row</td>
+            </tr>
+            <tr>
+              <td><kbd class="kb-key">ctrl+a</kbd></td>
+              <td>Select all filtered items (or clear all if all are selected)</td>
+            </tr>
+            <tr>
+              <td><kbd class="kb-key">ctrl+f</kbd></td>
+              <td>Search/filter the message table by content or type</td>
+            </tr>
+            <tr>
+              <td><kbd class="kb-key">x</kbd></td>
+              <td>Reset pagination cursor — allows re-scraping from page 1</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Rate limiting -->
+        <h2 style="font-family:var(--font-ui);font-size:1.5rem;font-weight:700;color:var(--cyan);margin:2.5rem 0 1rem;"
+          id="rate-limiting">Rate Limiting</h2>
+        <p style="font-size:0.9rem;color:var(--text-mid);line-height:1.8;margin-bottom:1.25rem;">
+          Thread Vault's <strong>RateLimitManager</strong> handles Instagram's 429 responses with a five-stage
+          exponential backoff schedule. Each stage adds ±20% random jitter to avoid synchronized retry storms.
+        </p>
+
+        <div class="code-block reveal" style="margin-bottom:1.5rem;">
+          <div class="code-header"><span>BACKOFF SCHEDULE (pipeline.py)</span></div>
+          <div class="code-body"><span class="cmd-comment"># Stage → Base wait → With ±20% jitter</span>
+            Stage 0: 30s → 24–36s
+            Stage 1: 60s → 48–72s
+            Stage 2: 120s → 96–144s
+            Stage 3: 300s → 240–360s
+            Stage 4: 600s → 480–720s <span class="cmd-comment"># Max (stays here)</span></div>
+        </div>
+
+        <p style="font-size:0.9rem;color:var(--text-mid);line-height:1.8;margin-bottom:1.25rem;">
+          During a rate-limit wait, the dashboard shows a live countdown progress bar via the
+          <strong>RateLimitWidget</strong>. The <code>tick_cb</code> callback fires every second with the remaining wait
+          time. Pressing Stop during a wait cancels the wait immediately.
+        </p>
+
+        <!-- Data management -->
+        <h2 style="font-family:var(--font-ui);font-size:1.5rem;font-weight:700;color:var(--cyan);margin:2.5rem 0 1rem;"
+          id="data">Data Management</h2>
+
+        <h3
+          style="font-family:var(--font-ui);font-size:1.1rem;font-weight:600;color:var(--text-bright);margin-bottom:0.75rem;">
+          SQLite Database Schema</h3>
+        <div class="code-block reveal">
+          <div class="code-header"><span>data/vault.db — TABLES</span></div>
+          <div class="code-body"><span class="cmd-comment">-- Thread metadata</span>
+            threads (thread_id PK, thread_title, users JSON, last_activity_at)
+
+            <span class="cmd-comment">-- Scraped messages (archival)</span>
+            scraped_messages (seq AUTOINCREMENT, thread_id, message_id UNIQUE,
+            item_type, payload JSON, is_deleted)
+
+            <span class="cmd-comment">-- Pagination state for resume</span>
+            scrape_progress (thread_id PK, cursor, finished)
+
+            <span class="cmd-comment">-- Unsend rate-limit state</span>
+            unsend_progress (thread_id PK, cooldown_idx)
+
+            <span class="cmd-comment">-- Indexes for fast queries</span>
+            idx_msg_thread_seq — (thread_id, seq)
+            idx_msg_thread_deleted — (thread_id, is_deleted)
+            idx_msg_thread_type — (thread_id, item_type)</span>
+          </div>
+        </div>
+
+        <!-- Export -->
+        <h3
+          style="font-family:var(--font-ui);font-size:1.1rem;font-weight:600;color:var(--text-bright);margin:2rem 0 0.75rem;"
+          id="export">Exporting Data Before Exit</h3>
+        <div class="warn-box reveal">
+          <span>⚠</span>
+          <div>All scraped data is <strong>deleted on exit</strong>. Export before leaving the dashboard if you need to
+            retain records.</div>
+        </div>
+
+        <div class="code-block reveal" style="margin-top:1rem;">
+          <div class="code-header"><span>EXPORT — SQLITE CLI</span><button class="code-copy">COPY</button></div>
+          <div class="code-body"><span class="cmd-comment"># Export all scraped messages to CSV while the app is
+              running</span>
+            <span class="cmd-prompt">$</span> sqlite3 data/vault.db -header -csv \
+            "SELECT * FROM scraped_messages WHERE is_deleted=0;" \
+            > export.csv
+
+            <span class="cmd-comment"># Export a specific thread</span>
+            <span class="cmd-prompt">$</span> sqlite3 data/vault.db -header -csv \
+            "SELECT * FROM scraped_messages WHERE thread_id='YOUR_THREAD_ID';" \
+            > thread_export.csv
+
+            <span class="cmd-comment"># Dump entire database</span>
+            <span class="cmd-prompt">$</span> sqlite3 data/vault.db .dump > full_backup.sql
+          </div>
+        </div>
+
+        <!-- Resume -->
+        <h2 style="font-family:var(--font-ui);font-size:1.5rem;font-weight:700;color:var(--cyan);margin:2.5rem 0 1rem;"
+          id="resume">Resuming Interrupted Scrapes</h2>
+        <p style="font-size:0.9rem;color:var(--text-mid);line-height:1.8;margin-bottom:1rem;">
+          The scraper saves pagination cursors to <code>scrape_progress</code> in SQLite after each page. If a scrape is
+          interrupted, re-running it on the same thread resumes from the last saved cursor automatically.
+        </p>
+        <p style="font-size:0.9rem;color:var(--text-mid);line-height:1.8;margin-bottom:1rem;">
+          To force a full re-scrape from page 1, press <kbd class="kb-key">X</kbd> in the dashboard to reset the cursor
+          state for the current thread.
+        </p>
+
+        <div class="privacy-box reveal">
+          <span class="privacy-icon">🔒</span>
+          <div class="privacy-text">
+            <strong>Session Data Isolation:</strong> Upon exiting the Scrape Dashboard (Escape key) or logging out,
+            Thread Vault deletes all rows from <code>scraped_messages</code>, <code>scrape_progress</code>, and
+            <code>unsend_progress</code>, and deletes <code>cache/session.json</code> and
+            <code>cache/inbox_cache.json</code>. This is a hard wipe — not a soft delete. The <code>threads</code> table
+            persists between sessions for the thread directory cache.
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">◈ THREAD VAULT CLI v1.0.0</div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="quickstart.html">Quickstart</a>
+        <a href="authentication.html">Auth</a>
+        <a href="faq.html">FAQ</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+      <div class="footer-meta">MIT LICENSE</div>
+    </div>
+  </footer>
+  <script src="../assets/js/main.js"></script>
+</body>
+
+</html>

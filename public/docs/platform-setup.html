@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Thread Vault CLI platform setup guides for Windows, macOS, and Linux with prerequisites, installation, and troubleshooting.">
+  <meta name="theme-color" content="#00e5c8">
+
+  <!-- Favicons and PWA Icons -->
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Platform Setup Guides — Thread Vault CLI Docs">
+  <meta property="og:description"
+    content="Dedicated installation, dependency sync, and environment configuration guides for Windows, macOS, and Linux.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://grep-many.github.io/thread-vault-cli/docs/platform-setup.html">
+  <meta property="og:image" content="https://grep-many.github.io/thread-vault-cli/assets/img/icon-512.png">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://grep-many.github.io/thread-vault-cli/docs/platform-setup.html">
+
+  <title>Platform Setup — Thread Vault CLI Docs</title>
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="manifest" href="../manifest.json">
+</head>
+
+<body>
+  <div class="scanline" aria-hidden="true"></div>
+
+  <nav class="nav" role="navigation">
+    <div class="nav-inner">
+      <a class="nav-logo" href="../index.html">◈ THREAD VAULT CLI</a>
+      <div class="nav-links">
+        <a href="../index.html#features">Features</a>
+        <a href="quickstart.html">Quickstart</a>
+        <a href="authentication.html">Auth</a>
+        <a href="usage.html">Usage</a>
+        <a href="faq.html">FAQ</a>
+        <a href="platform-setup.html">Setup</a>
+      </div>
+            <button class="nav-hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-drawer">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <a class="nav-cta" href="../downloads.html">⬇ Download</a>
+    </div>
+  </nav>
+  <nav class="nav-drawer" id="nav-drawer" aria-label="Mobile navigation">
+        <a href="../index.html#features">Features</a>
+        <a href="quickstart.html">Quickstart</a>
+        <a href="authentication.html">Auth</a>
+        <a href="usage.html">Usage</a>
+        <a href="faq.html">FAQ</a>
+        <a href="platform-setup.html">Setup</a>
+        <a href="../downloads.html" class="nav-drawer-cta">⬇ Download</a>
+  </nav>
+
+  <div style="padding-top:64px;">
+    <section style="padding-top:4rem;">
+      <div class="section-inner" style="max-width:900px;">
+        <div class="breadcrumb" style="margin-bottom:1rem;"><a href="../index.html">Home</a> › <a href="#">Docs</a> ›
+          Platform Setup</div>
+
+        <h1
+          style="font-family:var(--font-ui);font-size:2.4rem;font-weight:700;color:var(--text-bright);margin-bottom:0.75rem;">
+          Platform <span style="color:var(--cyan)">Setup Guides</span></h1>
+        <p style="font-size:1rem;color:var(--text-mid);line-height:1.8;margin-bottom:2.5rem;">Detailed installation and
+          configuration for Windows, macOS, and Linux.</p>
+
+        <div class="platform-tab-group">
+          <div class="platform-tabs">
+            <button class="tab-btn active" data-tab="windows">🪟 Windows</button>
+            <button class="tab-btn" data-tab="macos">🍎 macOS</button>
+            <button class="tab-btn" data-tab="linux">🐧 Linux</button>
+          </div>
+
+          <!-- WINDOWS -->
+          <div class="tab-panel active" data-panel="windows" id="windows">
+            <h2
+              style="font-family:var(--font-ui);font-size:1.4rem;font-weight:700;color:var(--cyan);margin-bottom:1.5rem;">
+              Windows Setup</h2>
+
+            <h3
+              style="font-family:var(--font-ui);font-size:1rem;font-weight:700;color:var(--text-bright);margin-bottom:0.75rem;">
+              Prerequisites</h3>
+            <div class="cards-grid" style="grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem;">
+              <div class="card"><span class="card-icon">🐍</span>
+                <h3 class="card-title">Python 3.12+</h3>
+                <p class="card-desc">Download from <strong>python.org</strong>. During installation, check <em>"Add
+                    Python to PATH"</em>.</p>
+              </div>
+              <div class="card"><span class="card-icon">🪟</span>
+                <h3 class="card-title">Windows 10/11</h3>
+                <p class="card-desc">PowerShell 5.1+ is required. Windows Terminal is recommended for the best TUI
+                  experience.</p>
+              </div>
+              <div class="card"><span class="card-icon">🌐</span>
+                <h3 class="card-title">Git</h3>
+                <p class="card-desc">Download from <strong>git-scm.com</strong> or install via
+                  <code>winget install Git.Git</code>.
+                </p>
+              </div>
+              <div class="card"><span class="card-icon">📦</span>
+                <h3 class="card-title">Visual C++ Build Tools</h3>
+                <p class="card-desc">Some dependencies require C++ compilers. Install from the VS Build Tools installer
+                  if pip fails.</p>
+              </div>
+            </div>
+
+            <h3
+              style="font-family:var(--font-ui);font-size:1rem;font-weight:700;color:var(--text-bright);margin-bottom:0.75rem;">
+              Installation</h3>
+            <div class="code-block">
+              <div class="code-header"><span>POWERSHELL</span><button class="code-copy">COPY</button></div>
+              <div class="code-body"><span class="cmd-comment"># 1. Install uv</span>
+                <span class="cmd-prompt">PS&gt;</span> powershell -c "irm https://astral.sh/uv/install.ps1 | iex"
+
+                <span class="cmd-comment"># 2. Restart PowerShell, then clone</span>
+                <span class="cmd-prompt">PS&gt;</span> git clone https://github.com/grep-many/thread-vault-cli.git
+                <span class="cmd-prompt">PS&gt;</span> cd thread-vault-cli
+
+                <span class="cmd-comment"># 3. Sync dependencies</span>
+                <span class="cmd-prompt">PS&gt;</span> uv sync
+
+                <span class="cmd-comment"># 4. Install Chromium</span>
+                <span class="cmd-prompt">PS&gt;</span> uv run playwright install --with-deps chromium
+
+                <span class="cmd-comment"># 5. Launch</span>
+                <span class="cmd-prompt">PS&gt;</span> uv run python -m app
+              </div>
+            </div>
+
+            <h3
+              style="font-family:var(--font-ui);font-size:1rem;font-weight:700;color:var(--text-bright);margin:1.5rem 0 0.75rem;">
+              Windows-Specific Notes</h3>
+            <div class="warn-box">
+              <span>⚠</span>
+              <div>The Textual TUI requires a terminal that supports ANSI escape codes. <strong>Windows
+                  Terminal</strong> (from the Microsoft Store) provides the best experience. The legacy
+                <code>cmd.exe</code> and older PowerShell ISE may render incorrectly.
+              </div>
+            </div>
+            <div class="code-block" style="margin-top:1rem;">
+              <div class="code-header"><span>WINDOWS TERMINAL — INSTALL</span><button class="code-copy">COPY</button>
+              </div>
+              <div class="code-body"><span class="cmd-prompt">PS&gt;</span> winget install Microsoft.WindowsTerminal
+              </div>
+            </div>
+
+            <h3
+              style="font-family:var(--font-ui);font-size:1rem;font-weight:700;color:var(--text-bright);margin:1.5rem 0 0.75rem;">
+              Common Issues</h3>
+            <div class="faq-list">
+              <div class="faq-item">
+                <button class="faq-q"><span>uv: command not found after installation</span><span
+                    class="faq-icon">+</span></button>
+                <div class="faq-a">Close and reopen PowerShell. uv's installer adds to your PATH via the user profile.
+                  If still not found, check <code>$env:USERPROFILE\.local\bin</code> is in <code>$env:PATH</code>.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q"><span>Playwright: "Executable doesn't exist"</span><span
+                    class="faq-icon">+</span></button>
+                <div class="faq-a">Run <code>uv run playwright install chromium</code> again. If it fails, check that
+                  you have sufficient disk space (~300MB) and that Windows Defender isn't blocking the download.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q"><span>TUI renders incorrectly / broken characters</span><span
+                    class="faq-icon">+</span></button>
+                <div class="faq-a">Use Windows Terminal instead of cmd.exe or the default PowerShell window. Set your
+                  terminal font to a Nerd Font like <strong>Cascadia Code NF</strong> for proper block character
+                  rendering.</div>
+              </div>
+            </div>
+
+            <h3
+              style="font-family:var(--font-ui);font-size:1rem;font-weight:700;color:var(--text-bright);margin:1.5rem 0 0.75rem;">
+              Upgrade</h3>
+            <div class="code-block">
+              <div class="code-header"><span>UPGRADE — WINDOWS</span><button class="code-copy">COPY</button></div>
+              <div class="code-body"><span class="cmd-prompt">PS&gt;</span> git pull origin main
+                <span class="cmd-prompt">PS&gt;</span> uv sync
+              </div>
+            </div>
+          </div>
+
+          <!-- MACOS -->
+          <div class="tab-panel" data-panel="macos" id="macos">
+            <h2
+              style="font-family:var(--font-ui);font-size:1.4rem;font-weight:700;color:var(--cyan);margin-bottom:1.5rem;">
+              macOS Setup</h2>
+
+            <h3
+              style="font-family:var(--font-ui);font-size:1rem;font-weight:700;color:var(--text-bright);margin-bottom:0.75rem;">
+              Prerequisites</h3>
+            <div class="cards-grid" style="grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem;">
+              <div class="card"><span class="card-icon">🍎</span>
+                <h3 class="card-title">macOS 12+</h3>
+                <p class="card-desc">Monterey or later recommended. The Textual TUI renders correctly in macOS
+                  Terminal.app and iTerm2.</p>
+              </div>
+              <div class="card"><span class="card-icon">🍺</span>
+                <h3 class="card-title">Homebrew</h3>
+                <p class="card-desc">Optional but recommended for managing Python and git. Install from
+                  <strong>brew.sh</strong>.
+                </p>
+              </div>
+            </div>
+
+            <div class="code-block">
+              <div class="code-header"><span>MACOS TERMINAL</span><button class="code-copy">COPY</button></div>
+              <div class="code-body"><span class="cmd-comment"># Install uv</span>
+                <span class="cmd-prompt">$</span> curl -LsSf https://astral.sh/uv/install.sh | sh
+                <span class="cmd-prompt">$</span> source ~/.zshrc <span class="cmd-comment"># or ~/.bashrc</span>
+
+                <span class="cmd-comment"># Optional: install Python via Homebrew</span>
+                <span class="cmd-prompt">$</span> brew install python@3.12 git
+
+                <span class="cmd-comment"># Clone &amp; setup</span>
+                <span class="cmd-prompt">$</span> git clone https://github.com/grep-many/thread-vault-cli.git
+                <span class="cmd-prompt">$</span> cd thread-vault-cli
+                <span class="cmd-prompt">$</span> uv sync
+                <span class="cmd-prompt">$</span> uv run playwright install --with-deps chromium
+
+                <span class="cmd-comment"># Launch</span>
+                <span class="cmd-prompt">$</span> uv run python -m app
+              </div>
+            </div>
+
+            <h3
+              style="font-family:var(--font-ui);font-size:1rem;font-weight:700;color:var(--text-bright);margin:1.5rem 0 0.75rem;">
+              macOS-Specific Notes</h3>
+            <div class="warn-box">
+              <span>ℹ</span>
+              <div>macOS may show a security prompt when Playwright first launches Chromium ("This app is downloaded
+                from the internet"). Click <strong>Open</strong> to allow it. This is a standard macOS Gatekeeper dialog
+                for downloaded executables.</div>
+            </div>
+
+            <h3
+              style="font-family:var(--font-ui);font-size:1rem;font-weight:700;color:var(--text-bright);margin:1.5rem 0 0.75rem;">
+              Common Issues</h3>
+            <div class="faq-list">
+              <div class="faq-item">
+                <button class="faq-q"><span>SSL certificate errors during installation</span><span
+                    class="faq-icon">+</span></button>
+                <div class="faq-a">Run <code>/Applications/Python\ 3.12/Install\ Certificates.command</code> if you
+                  installed Python from python.org. Homebrew Python should handle this automatically.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q"><span>Chromium blocked by macOS Gatekeeper</span><span
+                    class="faq-icon">+</span></button>
+                <div class="faq-a">Go to System Preferences → Security &amp; Privacy → General, and click "Open Anyway".
+                  Or run: <code>xattr -d com.apple.quarantine $(uv run playwright show-browser chromium)</code></div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q"><span>uv not found after install on Apple Silicon</span><span
+                    class="faq-icon">+</span></button>
+                <div class="faq-a">Add <code>export PATH="$HOME/.local/bin:$PATH"</code> to your <code>~/.zshrc</code>
+                  and run <code>source ~/.zshrc</code>.</div>
+              </div>
+            </div>
+
+            <h3
+              style="font-family:var(--font-ui);font-size:1rem;font-weight:700;color:var(--text-bright);margin:1.5rem 0 0.75rem;">
+              Upgrade</h3>
+            <div class="code-block">
+              <div class="code-header"><span>UPGRADE — MACOS</span><button class="code-copy">COPY</button></div>
+              <div class="code-body"><span class="cmd-prompt">$</span> git pull origin main && uv sync</div>
+            </div>
+          </div>
+
+          <!-- LINUX -->
+          <div class="tab-panel" data-panel="linux" id="linux">
+            <h2
+              style="font-family:var(--font-ui);font-size:1.4rem;font-weight:700;color:var(--cyan);margin-bottom:1.5rem;">
+              Linux Setup</h2>
+
+            <h3
+              style="font-family:var(--font-ui);font-size:1rem;font-weight:700;color:var(--text-bright);margin-bottom:0.75rem;">
+              Supported Distributions</h3>
+            <div class="cards-grid" style="grid-template-columns:repeat(3,1fr);gap:0.75rem;margin-bottom:1.5rem;">
+              <div class="card" style="padding:1rem;"><span class="card-icon" style="font-size:1.2rem;">🐧</span>
+                <h3 class="card-title" style="font-size:0.9rem;">Ubuntu 20.04+</h3>
+              </div>
+              <div class="card" style="padding:1rem;"><span class="card-icon" style="font-size:1.2rem;">🌀</span>
+                <h3 class="card-title" style="font-size:0.9rem;">Debian 11+</h3>
+              </div>
+              <div class="card" style="padding:1rem;"><span class="card-icon" style="font-size:1.2rem;">🎩</span>
+                <h3 class="card-title" style="font-size:0.9rem;">Fedora 36+</h3>
+              </div>
+              <div class="card" style="padding:1rem;"><span class="card-icon" style="font-size:1.2rem;">🏹</span>
+                <h3 class="card-title" style="font-size:0.9rem;">Arch Linux</h3>
+              </div>
+              <div class="card" style="padding:1rem;"><span class="card-icon" style="font-size:1.2rem;">🦎</span>
+                <h3 class="card-title" style="font-size:0.9rem;">openSUSE</h3>
+              </div>
+              <div class="card" style="padding:1rem;"><span class="card-icon" style="font-size:1.2rem;">📦</span>
+                <h3 class="card-title" style="font-size:0.9rem;">Other systemd</h3>
+              </div>
+            </div>
+
+            <div class="code-block">
+              <div class="code-header"><span>UBUNTU / DEBIAN</span><button class="code-copy">COPY</button></div>
+              <div class="code-body"><span class="cmd-comment"># Install system dependencies</span>
+                <span class="cmd-prompt">$</span> sudo apt update
+                <span class="cmd-prompt">$</span> sudo apt install -y python3.12 python3.12-venv git curl
+
+                <span class="cmd-comment"># Install uv</span>
+                <span class="cmd-prompt">$</span> curl -LsSf https://astral.sh/uv/install.sh | sh
+                <span class="cmd-prompt">$</span> source ~/.bashrc
+
+                <span class="cmd-comment"># Clone &amp; setup</span>
+                <span class="cmd-prompt">$</span> git clone https://github.com/grep-many/thread-vault-cli.git
+                <span class="cmd-prompt">$</span> cd thread-vault-cli
+                <span class="cmd-prompt">$</span> uv sync
+
+                <span class="cmd-comment"># Install Playwright system deps (required on Linux)</span>
+                <span class="cmd-prompt">$</span> uv run playwright install --with-deps chromium
+
+                <span class="cmd-comment"># Launch</span>
+                <span class="cmd-prompt">$</span> uv run python -m app
+              </div>
+            </div>
+
+            <div class="code-block" style="margin-top:1rem;">
+              <div class="code-header"><span>FEDORA / RHEL</span><button class="code-copy">COPY</button></div>
+              <div class="code-body"><span class="cmd-prompt">$</span> sudo dnf install -y python3.12 git curl
+                <span class="cmd-prompt">$</span> curl -LsSf https://astral.sh/uv/install.sh | sh
+                <span class="cmd-prompt">$</span> source ~/.bashrc
+                <span class="cmd-prompt">$</span> git clone https://github.com/grep-many/thread-vault-cli.git
+                <span class="cmd-prompt">$</span> cd thread-vault-cli && uv sync
+                <span class="cmd-prompt">$</span> uv run playwright install --with-deps chromium
+                <span class="cmd-prompt">$</span> uv run python -m app
+              </div>
+            </div>
+
+            <div class="code-block" style="margin-top:1rem;">
+              <div class="code-header"><span>ARCH LINUX</span><button class="code-copy">COPY</button></div>
+              <div class="code-body"><span class="cmd-prompt">$</span> sudo pacman -S python git curl
+                <span class="cmd-prompt">$</span> curl -LsSf https://astral.sh/uv/install.sh | sh
+                <span class="cmd-prompt">$</span> source ~/.bashrc
+                <span class="cmd-prompt">$</span> git clone https://github.com/grep-many/thread-vault-cli.git
+                <span class="cmd-prompt">$</span> cd thread-vault-cli && uv sync
+                <span class="cmd-prompt">$</span> uv run playwright install --with-deps chromium
+                <span class="cmd-prompt">$</span> uv run python -m app
+              </div>
+            </div>
+
+            <h3
+              style="font-family:var(--font-ui);font-size:1rem;font-weight:700;color:var(--text-bright);margin:1.5rem 0 0.75rem;">
+              Linux-Specific Notes</h3>
+            <div class="warn-box">
+              <span>ℹ</span>
+              <div>On Linux, <code>playwright install --with-deps chromium</code> installs system-level library
+                dependencies (libnss, libgconf, etc.) via <code>apt</code> or <code>dnf</code>. You may need
+                <code>sudo</code> for the system deps installation. On headless servers (no display), Browser Login
+                requires setting <code>DISPLAY</code> or using a virtual framebuffer (<code>xvfb-run</code>).
+              </div>
+            </div>
+
+            <h3
+              style="font-family:var(--font-ui);font-size:1rem;font-weight:700;color:var(--text-bright);margin:1.5rem 0 0.75rem;">
+              Headless Server Setup</h3>
+            <div class="code-block">
+              <div class="code-header"><span>XVFB VIRTUAL DISPLAY (SERVER)</span><button class="code-copy">COPY</button>
+              </div>
+              <div class="code-body"><span class="cmd-prompt">$</span> sudo apt install -y xvfb
+                <span class="cmd-comment"># Launch with virtual display (for Browser Login on headless machines)</span>
+                <span class="cmd-prompt">$</span> xvfb-run uv run python -m app
+                <span class="cmd-comment"># Alternatively, use Session ID auth (no display required)</span>
+              </div>
+            </div>
+
+            <h3
+              style="font-family:var(--font-ui);font-size:1rem;font-weight:700;color:var(--text-bright);margin:1.5rem 0 0.75rem;">
+              Common Issues</h3>
+            <div class="faq-list">
+              <div class="faq-item">
+                <button class="faq-q"><span>Python 3.12 not available in package manager</span><span
+                    class="faq-icon">+</span></button>
+                <div class="faq-a">Add the deadsnakes PPA (Ubuntu):
+                  <code>sudo add-apt-repository ppa:deadsnakes/ppa &amp;&amp; sudo apt install python3.12</code>. Or use
+                  pyenv: <code>pyenv install 3.12</code>.
+                </div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q"><span>Playwright: missing shared libraries on launch</span><span
+                    class="faq-icon">+</span></button>
+                <div class="faq-a">Re-run <code>uv run playwright install --with-deps chromium</code> — the
+                  <code>--with-deps</code> flag installs required system libraries. If this fails, check your distro's
+                  equivalent of <code>apt install libnss3 libgconf-2-4</code>.
+                </div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q"><span>Database locked error on multi-user systems</span><span
+                    class="faq-icon">+</span></button>
+                <div class="faq-a">Thread Vault uses WAL mode but SQLite still serializes writers. Ensure no other
+                  instance of Thread Vault is running. Check with <code>fuser data/vault.db</code>.</div>
+              </div>
+            </div>
+
+            <h3
+              style="font-family:var(--font-ui);font-size:1rem;font-weight:700;color:var(--text-bright);margin:1.5rem 0 0.75rem;">
+              Upgrade</h3>
+            <div class="code-block">
+              <div class="code-header"><span>UPGRADE — LINUX</span><button class="code-copy">COPY</button></div>
+              <div class="code-body"><span class="cmd-prompt">$</span> git pull origin main && uv sync</div>
+            </div>
+          </div>
+        </div><!-- /platform-tab-group -->
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">◈ THREAD VAULT CLI v1.0.0</div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="quickstart.html">Quickstart</a>
+        <a href="authentication.html">Auth</a>
+        <a href="usage.html">Usage</a>
+        <a href="faq.html">FAQ</a>
+      </div>
+      <div class="footer-meta">MIT LICENSE</div>
+    </div>
+  </footer>
+  <script src="../assets/js/main.js"></script>
+</body>
+
+</html>

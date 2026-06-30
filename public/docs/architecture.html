@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Thread Vault CLI Architecture — module structure, async pipeline, SQLite schema, and TUI screen stack.">
+  <meta name="theme-color" content="#00e5c8">
+
+  <!-- Favicons and PWA Icons -->
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="System Architecture — Thread Vault CLI Docs">
+  <meta property="og:description"
+    content="Deep dive into Thread Vault's multi-layered async architecture, including the screen stack, async pipeline, network layer, and SQLite WAL storage.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://grep-many.github.io/thread-vault-cli/docs/architecture.html">
+  <meta property="og:image" content="https://grep-many.github.io/thread-vault-cli/assets/img/icon-512.png">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://grep-many.github.io/thread-vault-cli/docs/architecture.html">
+
+  <title>Architecture — Thread Vault CLI Docs</title>
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="manifest" href="../manifest.json">
+</head>
+
+<body>
+  <div class="scanline" aria-hidden="true"></div>
+
+  <nav class="nav" role="navigation">
+    <div class="nav-inner">
+      <a class="nav-logo" href="../index.html">◈ THREAD VAULT CLI</a>
+      <div class="nav-links">
+        <a href="../index.html#features">Features</a>
+        <a href="../index.html#modes">Modes</a>
+        <a href="../index.html#architecture">Architecture</a>
+        <a href="quickstart.html">Quickstart</a>
+        <a href="authentication.html">Auth</a>
+        <a href="usage.html">Usage</a>
+        <a href="faq.html">FAQ</a>
+        <a href="platform-setup.html">Setup</a>
+      </div>
+            <button class="nav-hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-drawer">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <a class="nav-cta" href="../downloads.html">⬇ Download</a>
+    </div>
+  </nav>
+  <nav class="nav-drawer" id="nav-drawer" aria-label="Mobile navigation">
+        <a href="../index.html#features">Features</a>
+        <a href="../index.html#modes">Modes</a>
+        <a href="../index.html#architecture">Architecture</a>
+        <a href="quickstart.html">Quickstart</a>
+        <a href="authentication.html">Auth</a>
+        <a href="usage.html">Usage</a>
+        <a href="faq.html">FAQ</a>
+        <a href="platform-setup.html">Setup</a>
+        <a href="../downloads.html" class="nav-drawer-cta">⬇ Download</a>
+  </nav>
+
+  <div style="padding-top:64px;">
+    <section style="padding-top:4rem;">
+      <div class="section-inner" style="max-width:960px;">
+        <div class="breadcrumb" style="margin-bottom:1rem;"><a href="../index.html">Home</a> › <a href="#">Docs</a> ›
+          Architecture</div>
+
+        <h1
+          style="font-family:var(--font-ui);font-size:2.4rem;font-weight:700;color:var(--text-bright);margin-bottom:1rem;">
+          System <span style="color:var(--cyan)">Architecture</span>
+        </h1>
+        <p style="font-size:1rem;color:var(--text-mid);line-height:1.8;margin-bottom:3rem;">
+          A detailed walkthrough of Thread Vault CLI's internal structure — from the TUI screen stack to the async
+          pipeline, HTTP layer, and SQLite schema.
+        </p>
+
+        <!-- Directory structure -->
+        <h2 style="font-family:var(--font-ui);font-size:1.5rem;font-weight:700;color:var(--cyan);margin-bottom:1rem;">
+          Project Structure</h2>
+        <div class="code-block reveal" style="margin-bottom:2.5rem;">
+          <div class="code-header"><span>DIRECTORY LAYOUT</span></div>
+          <div class="code-body">thread-vault-cli/
+            ├── <span class="cmd-string">app/</span>
+            │ ├── __main__.py <span class="cmd-comment"># Entry point — boots VaultApp</span>
+            │ ├── app.py <span class="cmd-comment"># VaultApp — root Textual application</span>
+            │ ├── <span class="cmd-string">core/</span>
+            │ │ ├── auth.py <span class="cmd-comment"># Session validation, Playwright login</span>
+            │ │ ├── cache.py <span class="cmd-comment"># Atomic JSON read/write for session + inbox</span>
+            │ │ ├── db.py <span class="cmd-comment"># SQLite WAL setup, all DB operations</span>
+            │ │ ├── http.py <span class="cmd-comment"># IGHttpClient — async httpx wrapper</span>
+            │ │ └── pipeline.py <span class="cmd-comment"># ScraperWorker, UnsendWorker, RateLimitManager</span>
+            │ ├── <span class="cmd-string">models/</span>
+            │ │ └── schemas.py <span class="cmd-comment"># Pydantic models: SessionData, ScrapeState, etc.</span>
+            │ ├── <span class="cmd-string">config/</span>
+            │ │ └── settings.py <span class="cmd-comment"># Constants, paths, backoff schedule</span>
+            │ └── <span class="cmd-string">tui/</span>
+            │ ├── <span class="cmd-string">screens/</span>
+            │ │ ├── auth.py <span class="cmd-comment"># StartupScreen + AuthScreen</span>
+            │ │ ├── explorer.py <span class="cmd-comment"># ThreadExplorerScreen</span>
+            │ │ ├── detail.py <span class="cmd-comment"># ThreadDetailScreen (mode selection)</span>
+            │ │ └── review.py <span class="cmd-comment"># ScrapeReviewScreen (dashboard)</span>
+            │ └── <span class="cmd-string">widgets/</span>
+            │ ├── rate_limit.py <span class="cmd-comment"># RateLimitWidget (countdown bar)</span>
+            │ └── queue_node.py <span class="cmd-comment"># QueueNodeWidget (live queue visualizer)</span>
+            ├── <span class="cmd-string">tests/</span>
+            │ ├── conftest.py <span class="cmd-comment"># Shared fixtures, temp db setup</span>
+            │ └── test_*.py <span class="cmd-comment"># 23 offline tests</span>
+            ├── <span class="cmd-string">cache/</span> <span class="cmd-comment"># Runtime — session.json,
+              inbox_cache.json</span>
+            ├── <span class="cmd-string">data/</span> <span class="cmd-comment"># Runtime — vault.db</span>
+            ├── pyproject.toml
+            └── uv.lock</div>
+        </div>
+
+        <!-- TUI Stack -->
+        <h2 style="font-family:var(--font-ui);font-size:1.5rem;font-weight:700;color:var(--cyan);margin-bottom:1rem;">
+          TUI Screen Stack</h2>
+        <p style="font-size:0.9rem;color:var(--text-mid);line-height:1.8;margin-bottom:1.5rem;">
+          Thread Vault uses Textual's push/pop screen navigation model. Screens are pushed onto a stack — pressing
+          Escape pops the current screen and returns to the previous one.
+        </p>
+
+        <div class="arch-diagram reveal" style="margin-bottom:2.5rem;">
+          <div style="display:flex;flex-direction:column;gap:0.75rem;padding-top:1.5rem;">
+            <!-- Screen flow -->
+            <div style="display:flex;align-items:center;gap:1rem;justify-content:center;flex-wrap:wrap;">
+              <div
+                style="background:var(--bg-deep);border:1px solid rgba(157,78,221,0.4);border-radius:6px;padding:0.75rem 1.5rem;font-family:var(--font-mono);font-size:0.75rem;color:var(--purple);text-align:center;">
+                <div style="font-size:0.6rem;color:var(--text-dim);margin-bottom:0.25rem;">BOOT</div>
+                StartupScreen
+              </div>
+              <div style="color:var(--cyan);font-family:var(--font-mono);font-size:1.2rem;">→</div>
+              <div
+                style="background:var(--bg-deep);border:1px solid rgba(0,229,200,0.3);border-radius:6px;padding:0.75rem 1.5rem;font-family:var(--font-mono);font-size:0.75rem;color:var(--cyan);text-align:center;">
+                <div style="font-size:0.6rem;color:var(--text-dim);margin-bottom:0.25rem;">IF NO SESSION</div>
+                AuthScreen
+              </div>
+              <div style="color:var(--cyan);font-family:var(--font-mono);font-size:1.2rem;">→</div>
+              <div
+                style="background:var(--bg-deep);border:1px solid rgba(0,229,200,0.3);border-radius:6px;padding:0.75rem 1.5rem;font-family:var(--font-mono);font-size:0.75rem;color:var(--cyan);text-align:center;">
+                <div style="font-size:0.6rem;color:var(--text-dim);margin-bottom:0.25rem;">IF VALID SESSION</div>
+                ThreadExplorer
+              </div>
+              <div style="color:var(--cyan);font-family:var(--font-mono);font-size:1.2rem;">→</div>
+              <div
+                style="background:var(--bg-deep);border:1px solid rgba(245,158,11,0.3);border-radius:6px;padding:0.75rem 1.5rem;font-family:var(--font-mono);font-size:0.75rem;color:var(--amber);text-align:center;">
+                <div style="font-size:0.6rem;color:var(--text-dim);margin-bottom:0.25rem;">SELECT THREAD</div>
+                ThreadDetail
+              </div>
+              <div style="color:var(--cyan);font-family:var(--font-mono);font-size:1.2rem;">→</div>
+              <div
+                style="background:var(--bg-deep);border:1px solid rgba(46,213,115,0.3);border-radius:6px;padding:0.75rem 1.5rem;font-family:var(--font-mono);font-size:0.75rem;color:var(--green);text-align:center;">
+                <div style="font-size:0.6rem;color:var(--text-dim);margin-bottom:0.25rem;">CHOOSE MODE</div>
+                ScrapeReview
+              </div>
+            </div>
+
+            <div
+              style="text-align:center;font-family:var(--font-mono);font-size:0.6rem;color:var(--text-dim);margin-top:0.5rem;">
+              ← ESC navigates back through the stack · CTRL+C exits immediately from any screen →
+            </div>
+          </div>
+        </div>
+
+        <!-- Async pipeline -->
+        <h2 style="font-family:var(--font-ui);font-size:1.5rem;font-weight:700;color:var(--cyan);margin-bottom:1rem;">
+          Async Pipeline (pipeline.py)</h2>
+        <p style="font-size:0.9rem;color:var(--text-mid);line-height:1.8;margin-bottom:1.5rem;">
+          The pipeline is built on Python's native <code>asyncio</code>. Two worker coroutines share an
+          <code>asyncio.Queue</code> and run concurrently inside Textual's event loop via <code>app.run_worker()</code>.
+          A shared <code>asyncio.Event</code> stop flag coordinates clean shutdown.
+        </p>
+
+        <div class="code-block reveal" style="margin-bottom:1.5rem;">
+          <div class="code-header"><span>pipeline.py — WORKER CONCURRENCY MODEL</span></div>
+          <div class="code-body"><span class="cmd-comment"># Both workers are scheduled together as asyncio tasks</span>
+            queue = asyncio.Queue()
+            stop_flag = asyncio.Event()
+
+            async def run_pipeline():
+            scraper = asyncio.create_task(
+            scrape_worker(thread_id, mode, queue, stop_flag, db, http_client, tick_cb)
+            )
+            unsender = asyncio.create_task(
+            unsend_worker(thread_id, queue, stop_flag, db, http_client, tick_cb)
+            )
+            await asyncio.gather(scraper, unsender)
+
+            <span class="cmd-comment"># scrape_worker pushes to queue immediately as pages arrive</span>
+            <span class="cmd-comment"># unsend_worker consumes and calls DELETE API while scraping continues</span>
+            <span class="cmd-comment"># When scraper finishes, it sends a sentinel (None) to signal unsender</span>
+          </div>
+        </div>
+
+        <div class="two-col reveal" style="margin-bottom:2.5rem;">
+          <div class="card">
+            <span class="card-icon">⬇</span>
+            <h3 class="card-title">scrape_worker</h3>
+            <p class="card-desc">Paginates the Instagram thread API using cursor-based pagination. After each page:
+              filters items by active mode's <code>FilterSet</code>, strips text keys if Mode A, writes rows to
+              <code>scraped_messages</code>, updates cursor in <code>scrape_progress</code>, and pushes each matching
+              item to the queue.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">⊗</span>
+            <h3 class="card-title">unsend_worker</h3>
+            <p class="card-desc">Consumes items from the queue. For each item, calls the Instagram unsend DELETE
+              endpoint. On success, marks the row as <code>is_deleted=1</code> in SQLite. On 429, delegates to
+              <code>RateLimitManager.wait()</code> which increments the backoff stage and sleeps with jitter before
+              retrying.</p>
+          </div>
+        </div>
+
+        <!-- RateLimitManager -->
+        <h2 style="font-family:var(--font-ui);font-size:1.5rem;font-weight:700;color:var(--cyan);margin-bottom:1rem;">
+          RateLimitManager</h2>
+        <div class="code-block reveal" style="margin-bottom:2.5rem;">
+          <div class="code-header"><span>pipeline.py — RATE LIMIT BACKOFF SCHEDULE</span></div>
+          <div class="code-body"><span class="cmd-comment"># COOLDOWN_STAGES defined in config/settings.py</span>
+            COOLDOWN_STAGES = [30, 60, 120, 300, 600] <span class="cmd-comment"># seconds</span>
+            JITTER_FACTOR = 0.2 <span class="cmd-comment"># ±20%</span>
+
+            class RateLimitManager:
+            def __init__(self):
+            self.stage = 0 <span class="cmd-comment"># Loaded from unsend_progress table</span>
+
+            async def wait(self, tick_cb=None):
+            base = COOLDOWN_STAGES[self.stage]
+            jitter = base * JITTER_FACTOR
+            wait_time = base + random.uniform(-jitter, jitter)
+
+            <span class="cmd-comment"># Fire tick_cb every second for the countdown widget</span>
+            for remaining in range(int(wait_time), 0, -1):
+            if tick_cb:
+            tick_cb(remaining, int(wait_time))
+            await asyncio.sleep(1)
+
+            <span class="cmd-comment"># Advance stage (capped at max)</span>
+            self.stage = min(self.stage + 1, len(COOLDOWN_STAGES) - 1)
+          </div>
+        </div>
+
+        <!-- IGHttpClient -->
+        <h2 style="font-family:var(--font-ui);font-size:1.5rem;font-weight:700;color:var(--cyan);margin-bottom:1rem;">
+          IGHttpClient (http.py)</h2>
+        <p style="font-size:0.9rem;color:var(--text-mid);line-height:1.8;margin-bottom:1.25rem;">
+          A thin async wrapper around <code>httpx.AsyncClient</code>. Constructed with the session's
+          <code>sessionid</code> and <code>csrftoken</code> cookies and the required Instagram API headers. All requests
+          use a shared client instance — connection pooling is handled by httpx.
+        </p>
+        <div class="code-block reveal" style="margin-bottom:2.5rem;">
+          <div class="code-header"><span>http.py — CLIENT CONSTRUCTION</span></div>
+          <div class="code-body"><span class="cmd-comment"># Headers sent with every request</span>
+            headers = {
+            "x-csrftoken": session.csrf_token,
+            "x-ig-app-id": "936619743392459",
+            "user-agent": "Instagram 289.0.0.77.109 ...",
+            "accept": "*/*",
+            "accept-language": "en-US,en;q=0.9",
+            "referer": "https://www.instagram.com/direct/inbox/",
+            "origin": "https://www.instagram.com",
+            }
+
+            cookies = {
+            "sessionid": session.session_id,
+            "csrftoken": session.csrf_token,
+            }
+
+            <span class="cmd-comment"># Response classification</span>
+            <span class="cmd-comment"># 200 + valid JSON → success, return parsed data</span>
+            <span class="cmd-comment"># 429 → raise RateLimitError</span>
+            <span class="cmd-comment"># 401 / 403 → raise AuthError (session expired)</span>
+            <span class="cmd-comment"># Other 4xx/5xx → raise IGAPIError</span>
+          </div>
+        </div>
+
+        <!-- DB Schema -->
+        <h2 style="font-family:var(--font-ui);font-size:1.5rem;font-weight:700;color:var(--cyan);margin-bottom:1rem;">
+          SQLite Schema (db.py)</h2>
+        <div class="code-block reveal" style="margin-bottom:1.5rem;">
+          <div class="code-header"><span>data/vault.db — FULL SCHEMA</span></div>
+          <div class="code-body">PRAGMA journal_mode = WAL;
+            PRAGMA synchronous = NORMAL;
+            PRAGMA busy_timeout = 5000;
+
+            CREATE TABLE IF NOT EXISTS threads (
+            thread_id TEXT PRIMARY KEY,
+            thread_title TEXT,
+            users TEXT, <span class="cmd-comment">-- JSON array of participant objects</span>
+            last_activity_at INTEGER
+            );
+
+            CREATE TABLE IF NOT EXISTS scraped_messages (
+            seq INTEGER PRIMARY KEY AUTOINCREMENT,
+            thread_id TEXT NOT NULL,
+            message_id TEXT NOT NULL UNIQUE,
+            item_type TEXT,
+            payload TEXT, <span class="cmd-comment">-- Full JSON payload from Instagram API</span>
+            is_deleted INTEGER DEFAULT 0
+            );
+
+            CREATE TABLE IF NOT EXISTS scrape_progress (
+            thread_id TEXT PRIMARY KEY,
+            cursor TEXT, <span class="cmd-comment">-- Pagination cursor for resume</span>
+            finished INTEGER DEFAULT 0
+            );
+
+            CREATE TABLE IF NOT EXISTS unsend_progress (
+            thread_id TEXT PRIMARY KEY,
+            cooldown_idx INTEGER DEFAULT 0 <span class="cmd-comment">-- RateLimitManager backoff stage</span>
+            );
+
+            <span class="cmd-comment">-- Performance indexes</span>
+            CREATE INDEX IF NOT EXISTS idx_msg_thread_seq
+            ON scraped_messages(thread_id, seq);
+            CREATE INDEX IF NOT EXISTS idx_msg_thread_deleted
+            ON scraped_messages(thread_id, is_deleted);
+            CREATE INDEX IF NOT EXISTS idx_msg_thread_type
+            ON scraped_messages(thread_id, item_type);
+          </div>
+        </div>
+
+        <!-- Models -->
+        <h2 style="font-family:var(--font-ui);font-size:1.5rem;font-weight:700;color:var(--cyan);margin-bottom:1rem;">
+          Pydantic Models (schemas.py)</h2>
+        <div class="cards-grid reveal" style="margin-bottom:2.5rem;">
+          <div class="card">
+            <h3 class="card-title" style="font-family:var(--font-mono);font-size:0.9rem;">SessionData</h3>
+            <p class="card-desc">Validates and holds <code>session_id</code>, <code>csrf_token</code>,
+              <code>user_pk</code>, and <code>username</code>. Serialized to/from <code>cache/session.json</code>.</p>
+          </div>
+          <div class="card">
+            <h3 class="card-title" style="font-family:var(--font-mono);font-size:0.9rem;">ScrapeState</h3>
+            <p class="card-desc">Tracks the live pipeline state: current cursor, pages scraped, items found, items
+              unsent, current rate-limit stage, and stop flag reference.</p>
+          </div>
+          <div class="card">
+            <h3 class="card-title" style="font-family:var(--font-mono);font-size:0.9rem;">FilterSet</h3>
+            <p class="card-desc">Encodes the chosen scrape mode as a set of allowed <code>item_type</code> strings and
+              flags controlling text-stripping behavior for Mode A.</p>
+          </div>
+          <div class="card">
+            <h3 class="card-title" style="font-family:var(--font-mono);font-size:0.9rem;">ThreadInfo</h3>
+            <p class="card-desc">Represents a single DM thread with <code>thread_id</code>, <code>thread_title</code>,
+              participants list, and <code>last_activity_at</code> timestamp.</p>
+          </div>
+        </div>
+
+        <!-- Test suite -->
+        <h2 style="font-family:var(--font-ui);font-size:1.5rem;font-weight:700;color:var(--cyan);margin-bottom:1rem;">
+          Test Suite</h2>
+        <p style="font-size:0.9rem;color:var(--text-mid);line-height:1.8;margin-bottom:1.25rem;">
+          23 fully offline tests runnable with <code>uv run pytest</code>. All tests use temporary directories and mock
+          HTTP clients — no real Instagram account required.
+        </p>
+        <div class="code-block reveal">
+          <div class="code-header"><span>TEST COVERAGE AREAS</span><button class="code-copy">COPY</button></div>
+          <div class="code-body"><span class="cmd-comment"># Run all tests</span>
+            <span class="cmd-prompt">$</span> uv run pytest
+
+            <span class="cmd-comment"># Run with verbose output</span>
+            <span class="cmd-prompt">$</span> uv run pytest -v
+
+            <span class="cmd-comment"># Coverage areas:</span>
+            <span class="cmd-comment"># test_auth.py — startup probe, session validation, cache read/write</span>
+            <span class="cmd-comment"># test_cache.py — atomic JSON writes, corrupt file handling, purge</span>
+            <span class="cmd-comment"># test_db.py — schema creation, WAL mode, data isolation purge</span>
+            <span class="cmd-comment"># test_pipeline.py — scraper mode filtering, unsend backoff, queue flow</span>
+            <span class="cmd-comment"># test_http.py — rate limit classification, auth error handling</span>
+            <span class="cmd-comment"># test_schemas.py — Pydantic model validation, FilterSet construction</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">◈ THREAD VAULT CLI v1.0.0</div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="quickstart.html">Quickstart</a>
+        <a href="authentication.html">Auth</a>
+        <a href="usage.html">Usage</a>
+        <a href="faq.html">FAQ</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+      <div class="footer-meta">MIT LICENSE</div>
+    </div>
+  </footer>
+  <script src="../assets/js/main.js"></script>
+</body>
+
+</html>

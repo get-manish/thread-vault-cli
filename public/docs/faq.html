@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Thread Vault CLI FAQ — frequently asked questions about authentication, data storage, rate limiting, and troubleshooting.">
+  <meta name="theme-color" content="#00e5c8">
+
+  <!-- Favicons and PWA Icons -->
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="FAQ — Thread Vault CLI Docs">
+  <meta property="og:description"
+    content="Frequently asked questions about Thread Vault CLI, rate limits, data privacy, session security, and usage.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://grep-many.github.io/thread-vault-cli/docs/faq.html">
+  <meta property="og:image" content="https://grep-many.github.io/thread-vault-cli/assets/img/icon-512.png">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://grep-many.github.io/thread-vault-cli/docs/faq.html">
+
+  <title>FAQ — Thread Vault CLI Docs</title>
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="manifest" href="../manifest.json">
+</head>
+
+<body>
+  <div class="scanline" aria-hidden="true"></div>
+
+  <nav class="nav" role="navigation">
+    <div class="nav-inner">
+      <a class="nav-logo" href="../index.html">◈ THREAD VAULT CLI</a>
+      <div class="nav-links">
+        <a href="../index.html#features">Features</a>
+        <a href="quickstart.html">Quickstart</a>
+        <a href="authentication.html">Auth</a>
+        <a href="usage.html">Usage</a>
+        <a href="faq.html">FAQ</a>
+        <a href="platform-setup.html">Setup</a>
+      </div>
+            <button class="nav-hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-drawer">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <a class="nav-cta" href="../downloads.html">⬇ Download</a>
+    </div>
+  </nav>
+  <nav class="nav-drawer" id="nav-drawer" aria-label="Mobile navigation">
+        <a href="../index.html#features">Features</a>
+        <a href="quickstart.html">Quickstart</a>
+        <a href="authentication.html">Auth</a>
+        <a href="usage.html">Usage</a>
+        <a href="faq.html">FAQ</a>
+        <a href="platform-setup.html">Setup</a>
+        <a href="../downloads.html" class="nav-drawer-cta">⬇ Download</a>
+  </nav>
+
+  <div style="padding-top:64px;">
+    <section style="padding-top:4rem;">
+      <div class="section-inner" style="max-width:860px;">
+        <div class="breadcrumb" style="margin-bottom:1rem;"><a href="../index.html">Home</a> › <a href="#">Docs</a> ›
+          FAQ</div>
+
+        <h1
+          style="font-family:var(--font-ui);font-size:2.4rem;font-weight:700;color:var(--text-bright);margin-bottom:1rem;">
+          Frequently Asked <span style="color:var(--cyan)">Questions</span>
+        </h1>
+        <p style="font-size:1rem;color:var(--text-mid);line-height:1.8;margin-bottom:3rem;">
+          Common questions about Thread Vault CLI — from data storage and privacy to authentication, rate limits, and
+          troubleshooting.
+        </p>
+
+        <!-- Data & Storage -->
+        <h2 style="font-family:var(--font-ui);font-size:1.3rem;font-weight:700;color:var(--cyan);margin-bottom:1rem;">💾
+          Data &amp; Storage</h2>
+        <div class="faq-list" style="margin-bottom:3rem;">
+          <div class="faq-item">
+            <button class="faq-q"><span>Where is my scraped data stored?</span><span class="faq-icon">+</span></button>
+            <div class="faq-a">Scraped messages are stored exclusively in <code>data/vault.db</code>, a SQLite database
+              on your local filesystem. The database uses WAL mode for concurrent access. No data is ever uploaded to
+              external servers, analytics endpoints, or cloud storage. Thread Vault CLI has no telemetry or network
+              calls outside of <code>www.instagram.com</code>.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q"><span>Why does my data disappear when I exit?</span><span
+                class="faq-icon">+</span></button>
+            <div class="faq-a">This is intentional — Thread Vault enforces <strong>Session Data Isolation</strong>. All
+              scraped message rows, cursor state, and session cache files are purged when you exit the Scrape Dashboard
+              or log out. This zero-persistence policy ensures no DM data lingers on your disk beyond the active
+              session. If you need to keep records, export from SQLite <em>before</em> exiting.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q"><span>How do I export my data before exiting?</span><span
+                class="faq-icon">+</span></button>
+            <div class="faq-a">While the dashboard is still open, use the SQLite CLI in a separate terminal:
+              <div class="code-block" style="margin-top:0.75rem;">
+                <div class="code-header"><span>EXPORT COMMAND</span><button class="code-copy">COPY</button></div>
+                <div class="code-body"><span class="cmd-prompt">$</span> sqlite3 data/vault.db -header -csv \
+                  "SELECT * FROM scraped_messages WHERE is_deleted=0;" \
+                  > export.csv</div>
+              </div>
+              See the <a href="usage.html#export" style="color:var(--cyan)">Export Guide</a> for more options.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q"><span>Does Thread Vault store my Instagram password?</span><span
+                class="faq-icon">+</span></button>
+            <div class="faq-a"><strong>Never.</strong> Thread Vault does not ask for, process, or store your Instagram
+              password. Authentication works via <code>sessionid</code> and <code>csrftoken</code> cookies only — the
+              same mechanism used by your browser when you stay logged in to Instagram. Your password is entered
+              directly into the Instagram login page in the Chromium browser, not processed by Thread Vault.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q"><span>What files does Thread Vault write to disk?</span><span
+                class="faq-icon">+</span></button>
+            <div class="faq-a">
+              <ul style="line-height:2;padding-left:1.5rem;">
+                <li><code>cache/session.json</code> — session ID, CSRF token, user PK, username</li>
+                <li><code>cache/inbox_cache.json</code> — thread directory listing</li>
+                <li><code>data/vault.db</code> — SQLite database with scraped messages</li>
+              </ul>
+              All three are deleted on logout. The <code>threads</code> table in vault.db persists between sessions (for
+              the thread directory cache) but contains no message content.
+            </div>
+          </div>
+        </div>
+
+        <!-- Authentication -->
+        <h2 style="font-family:var(--font-ui);font-size:1.3rem;font-weight:700;color:var(--cyan);margin-bottom:1rem;">🔑
+          Authentication</h2>
+        <div class="faq-list" style="margin-bottom:3rem;">
+          <div class="faq-item">
+            <button class="faq-q"><span>Playwright fails with "Executable doesn't exist"</span><span
+                class="faq-icon">+</span></button>
+            <div class="faq-a">Run the Playwright Chromium installer:
+              <div class="code-block" style="margin-top:0.75rem;">
+                <div class="code-header"><span>FIX</span><button class="code-copy">COPY</button></div>
+                <div class="code-body"><span class="cmd-prompt">$</span> uv run playwright install --with-deps chromium
+                </div>
+              </div>
+              This is a one-time setup. Alternatively, switch to <strong>Session ID Authentication</strong> (Method B)
+              which requires no browser installation.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q"><span>The app forces re-authentication immediately after loading</span><span
+                class="faq-icon">+</span></button>
+            <div class="faq-a">Your Instagram session has expired or been revoked. Instagram sessions can expire due to:
+              password change, suspicious activity detection, too many concurrent sessions, or extended inactivity. Use
+              Browser Login to establish a fresh cookie context. Session ID pasting also works if you retrieve a fresh
+              value from your browser's DevTools.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q"><span>Can I use 2FA / two-factor authentication?</span><span
+                class="faq-icon">+</span></button>
+            <div class="faq-a">Yes — Browser Login (Method A) fully supports 2FA. The Playwright Chromium window
+              presents the real Instagram login page. Enter your credentials, complete the 2FA step (SMS, authenticator
+              app, or backup code), and Thread Vault will capture the resulting session cookie automatically. The
+              5-minute timeout is sufficient for all 2FA flows.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q"><span>How does session validation work?</span><span class="faq-icon">+</span></button>
+            <div class="faq-a">On every startup, Thread Vault probes <code>/api/v1/direct_v2/inbox/?limit=1</code> with
+              the cached session. If the response contains a valid <code>inbox</code> key and the status is not "fail",
+              the session is considered valid and the username is extracted from the <code>viewer</code> field. This
+              probe is more reliable than hitting the profile endpoint because it confirms the session can actually
+              fetch DM data.</div>
+          </div>
+        </div>
+
+        <!-- Rate Limiting -->
+        <h2 style="font-family:var(--font-ui);font-size:1.3rem;font-weight:700;color:var(--cyan);margin-bottom:1rem;">⏳
+          Rate Limiting</h2>
+        <div class="faq-list" style="margin-bottom:3rem;">
+          <div class="faq-item">
+            <button class="faq-q"><span>The pipeline is stuck in a rate-limit wait — what do I do?</span><span
+                class="faq-icon">+</span></button>
+            <div class="faq-a">This is normal and expected behavior. Instagram limits how frequently DMs can be fetched
+              or unsent. The countdown progress bar shows remaining wait time. You can press <strong>Stop</strong> to
+              cancel the wait and exit the pipeline cleanly. Wait times range from ~30 seconds to ~10 minutes depending
+              on the backoff stage.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q"><span>How long are rate-limit cooldowns?</span><span
+                class="faq-icon">+</span></button>
+            <div class="faq-a">
+              Thread Vault uses a five-stage backoff schedule with ±20% jitter:
+              <ul style="line-height:2;padding-left:1.5rem;margin-top:0.5rem;">
+                <li>Stage 0: 30s (~24–36s with jitter)</li>
+                <li>Stage 1: 60s (~48–72s)</li>
+                <li>Stage 2: 120s (~96–144s)</li>
+                <li>Stage 3: 300s (~4–6 minutes)</li>
+                <li>Stage 4: 600s (~8–12 minutes) — maximum, stays here</li>
+              </ul>
+              The cooldown index increments each time a 429 is encountered and resets between sessions.
+            </div>
+          </div>
+        </div>
+
+        <!-- Scraping & Pipeline -->
+        <h2 style="font-family:var(--font-ui);font-size:1.3rem;font-weight:700;color:var(--cyan);margin-bottom:1rem;">⚙️
+          Scraping &amp; Pipeline</h2>
+        <div class="faq-list" style="margin-bottom:3rem;">
+          <div class="faq-item">
+            <button class="faq-q"><span>What's the difference between Automatic and Manual pipeline?</span><span
+                class="faq-icon">+</span></button>
+            <div class="faq-a"><strong>Automatic (P):</strong> Both scraper and unsend worker run concurrently. The
+              scraper pushes messages into the queue as it fetches pages; the unsend worker begins processing
+              immediately without waiting for scraping to finish. <strong>Manual Scrape (S):</strong> Only fetches and
+              stores messages — does not unsend. Useful for previewing content. <strong>Manual Unsend (U):</strong>
+              Unsends only checked/selected rows — requires prior scraping.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q"><span>Can I resume an interrupted scrape?</span><span
+                class="faq-icon">+</span></button>
+            <div class="faq-a">Yes. The scraper saves pagination cursors to <code>scrape_progress</code> in SQLite after
+              each page. Re-running the scraper on the same thread automatically resumes from the last saved cursor. To
+              force a full re-scrape from the first page, press <kbd class="kb-key">X</kbd> in the dashboard to reset
+              the cursor state.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q"><span>Does the scraper only fetch messages I sent?</span><span
+                class="faq-icon">+</span></button>
+            <div class="faq-a">Yes. The scraper worker checks <code>is_sent_by_viewer</code> on each message item
+              (equivalent to <code>item.sent_by_current_user</code>). Only messages sent by the authenticated account
+              are written to SQLite and pushed to the queue. Received messages are skipped.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q"><span>What does Mode A do to text content in media messages?</span><span
+                class="faq-icon">+</span></button>
+            <div class="faq-a">Mode A recursively strips <code>text</code>, <code>caption</code>, and
+              <code>caption_text</code> keys from all message payloads before writing to SQLite. This is intentional —
+              Mode A focuses on media metadata only, not the textual content associated with media messages.</div>
+          </div>
+        </div>
+
+        <!-- Troubleshooting -->
+        <h2 style="font-family:var(--font-ui);font-size:1.3rem;font-weight:700;color:var(--cyan);margin-bottom:1rem;">🛠
+          Troubleshooting</h2>
+        <div class="faq-list" style="margin-bottom:3rem;">
+          <div class="faq-item">
+            <button class="faq-q"><span>"database is locked" error</span><span class="faq-icon">+</span></button>
+            <div class="faq-a">This means another process has an exclusive lock on <code>data/vault.db</code>. Check if
+              another instance of Thread Vault CLI is running. Thread Vault uses WAL mode and a 5-second busy timeout to
+              minimize this, but concurrent writers to a single SQLite file will still serialize. Kill any other
+              instances and retry.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q"><span>The TUI looks broken / garbled characters</span><span
+                class="faq-icon">+</span></button>
+            <div class="faq-a">Ensure your terminal supports full Unicode and ANSI escape codes. On Windows, use Windows
+              Terminal. On macOS, use iTerm2 or Terminal.app with a Nerd Font. On Linux, any modern terminal emulator
+              (Alacritty, Kitty, GNOME Terminal) should work. Set your terminal font to support box-drawing characters.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q"><span>Thread list is empty or shows zero threads</span><span
+                class="faq-icon">+</span></button>
+            <div class="faq-a">Press <kbd class="kb-key">R</kbd> in the Thread Explorer to reload from the Instagram
+              API. If the list is still empty, your session may not have DM access. Verify you're logged into the
+              correct account. Also check that your session is valid by looking at the session status widget — it should
+              show your <code>@username</code>.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q"><span>ImportError or ModuleNotFoundError on launch</span><span
+                class="faq-icon">+</span></button>
+            <div class="faq-a">Run <code>uv sync</code> to ensure all dependencies are installed in the managed virtual
+              environment. Never run <code>python -m app</code> directly without <code>uv run</code> — it won't use the
+              correct venv. Always prefix with <code>uv run</code>: <code>uv run python -m app</code>.</div>
+          </div>
+        </div>
+
+        <div class="privacy-box">
+          <span class="privacy-icon">💬</span>
+          <div class="privacy-text">
+            <strong>Didn't find your answer?</strong> Check the <a href="usage.html" style="color:var(--cyan)">Usage
+              Guide</a> for detailed documentation on all features, or review the source code directly — the codebase is
+            well-commented and organized into focused modules.
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">◈ THREAD VAULT CLI v1.0.0</div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="quickstart.html">Quickstart</a>
+        <a href="authentication.html">Auth</a>
+        <a href="usage.html">Usage</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+      <div class="footer-meta">MIT LICENSE</div>
+    </div>
+  </footer>
+  <script src="../assets/js/main.js"></script>
+</body>
+
+</html>

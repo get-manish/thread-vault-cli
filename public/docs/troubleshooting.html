@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Thread Vault CLI Troubleshooting — diagnose and fix common errors with authentication, Playwright, SQLite, TUI rendering, and rate limiting.">
+  <meta name="theme-color" content="#00e5c8">
+
+  <!-- Favicons and PWA Icons -->
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Troubleshooting — Thread Vault CLI Docs">
+  <meta property="og:description"
+    content="Common issues, rate limit errors, and session validation troubleshooting guide for Thread Vault CLI.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://grep-many.github.io/thread-vault-cli/docs/troubleshooting.html">
+  <meta property="og:image" content="https://grep-many.github.io/thread-vault-cli/assets/img/icon-512.png">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://grep-many.github.io/thread-vault-cli/docs/troubleshooting.html">
+
+  <title>Troubleshooting — Thread Vault CLI Docs</title>
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="manifest" href="../manifest.json">
+</head>
+
+<body>
+  <div class="scanline" aria-hidden="true"></div>
+
+  <nav class="nav" role="navigation">
+    <div class="nav-inner">
+      <a class="nav-logo" href="../index.html">◈ THREAD VAULT CLI</a>
+      <div class="nav-links">
+        <a href="../index.html#features">Features</a>
+        <a href="quickstart.html">Quickstart</a>
+        <a href="authentication.html">Auth</a>
+        <a href="usage.html">Usage</a>
+        <a href="faq.html">FAQ</a>
+        <a href="platform-setup.html">Setup</a>
+      </div>
+            <button class="nav-hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-drawer">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <a class="nav-cta" href="../downloads.html">⬇ Download</a>
+    </div>
+  </nav>
+  <nav class="nav-drawer" id="nav-drawer" aria-label="Mobile navigation">
+        <a href="../index.html#features">Features</a>
+        <a href="quickstart.html">Quickstart</a>
+        <a href="authentication.html">Auth</a>
+        <a href="usage.html">Usage</a>
+        <a href="faq.html">FAQ</a>
+        <a href="platform-setup.html">Setup</a>
+        <a href="../downloads.html" class="nav-drawer-cta">⬇ Download</a>
+  </nav>
+
+  <div style="padding-top:64px;">
+    <section style="padding-top:4rem;">
+      <div class="section-inner" style="max-width:860px;">
+        <div class="breadcrumb" style="margin-bottom:1rem;"><a href="../index.html">Home</a> › <a href="#">Docs</a> ›
+          Troubleshooting</div>
+
+        <h1
+          style="font-family:var(--font-ui);font-size:2.4rem;font-weight:700;color:var(--text-bright);margin-bottom:1rem;">
+          <span style="color:var(--cyan)">Troubleshooting</span> Guide
+        </h1>
+        <p style="font-size:1rem;color:var(--text-mid);line-height:1.8;margin-bottom:3rem;">
+          Detailed diagnosis and fixes for every category of error you may encounter in Thread Vault CLI.
+        </p>
+
+        <!-- Quick diagnostics -->
+        <h2 style="font-family:var(--font-ui);font-size:1.4rem;font-weight:700;color:var(--cyan);margin-bottom:1rem;">
+          Quick Diagnostics Checklist</h2>
+        <div class="code-block reveal" style="margin-bottom:2.5rem;">
+          <div class="code-header"><span>RUN THESE FIRST</span><button class="code-copy">COPY</button></div>
+          <div class="code-body"><span class="cmd-comment"># 1. Check Python version (must be 3.12+)</span>
+            <span class="cmd-prompt">$</span> python --version
+
+            <span class="cmd-comment"># 2. Check uv is installed</span>
+            <span class="cmd-prompt">$</span> uv --version
+
+            <span class="cmd-comment"># 3. Re-sync dependencies</span>
+            <span class="cmd-prompt">$</span> uv sync
+
+            <span class="cmd-comment"># 4. Run the test suite (all 23 should pass)</span>
+            <span class="cmd-prompt">$</span> uv run pytest -v
+
+            <span class="cmd-comment"># 5. Check Playwright Chromium is installed</span>
+            <span class="cmd-prompt">$</span> uv run python -c "from playwright.sync_api import sync_playwright;
+            print('OK')"
+
+            <span class="cmd-comment"># 6. Verify database is accessible</span>
+            <span class="cmd-prompt">$</span> sqlite3 data/vault.db ".tables"
+          </div>
+        </div>
+
+        <!-- Category: Installation -->
+        <h2 style="font-family:var(--font-ui);font-size:1.4rem;font-weight:700;color:var(--cyan);margin-bottom:1rem;">🔧
+          Installation Errors</h2>
+        <div class="faq-list" style="margin-bottom:2.5rem;">
+          <div class="faq-item">
+            <button class="faq-q"><span>ModuleNotFoundError on launch</span><span class="faq-icon">+</span></button>
+            <div class="faq-a">
+              You're running Python directly instead of through uv. Always use:
+              <div class="code-block" style="margin-top:0.75rem;">
+                <div class="code-header"><span>CORRECT COMMAND</span><button class="code-copy">COPY</button></div>
+                <div class="code-body"><span class="cmd-comment"># ✗ Wrong — uses system Python, missing venv</span>
+                  python -m app
+
+                  <span class="cmd-comment"># ✓ Correct — uses uv-managed venv</span>
+                  <span class="cmd-prompt">$</span> uv run python -m app
+                </div>
+              </div>
+              If still failing after using <code>uv run</code>, run <code>uv sync</code> to reinstall dependencies.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q"><span>uv sync fails with dependency resolution error</span><span
+                class="faq-icon">+</span></button>
+            <div class="faq-a">
+              Try clearing the uv cache and retrying:
+              <div class="code-block" style="margin-top:0.75rem;">
+                <div class="code-header"><span>FIX</span><button class="code-copy">COPY</button></div>
+                <div class="code-body"><span class="cmd-prompt">$</span> uv cache clean
+                  <span class="cmd-prompt">$</span> uv sync
+                </div>
+              </div>
+              If that fails, ensure your Python version is 3.12 or newer with <code>python --version</code>.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q"><span>pip install fails on Windows with C++ build error</span><span
+                class="faq-icon">+</span></button>
+            <div class="faq-a">
+              Install Microsoft C++ Build Tools. Download from
+              <strong>visualstudio.microsoft.com/visual-cpp-build-tools/</strong>, run the installer, select "Desktop
+              development with C++", and retry. Using <code>uv sync</code> (instead of pip) sidesteps this issue on most
+              packages by using pre-compiled wheels.
+            </div>
+          </div>
+        </div>
+
+        <!-- Category: Authentication -->
+        <h2 style="font-family:var(--font-ui);font-size:1.4rem;font-weight:700;color:var(--cyan);margin-bottom:1rem;">🔑
+          Authentication Errors</h2>
+        <div class="faq-list" style="margin-bottom:2.5rem;">
+          <div class="faq-item">
+            <button class="faq-q"><span>Playwright: "BrowserType.launch: Executable doesn't exist at ..."</span><span
+                class="faq-icon">+</span></button>
+            <div class="faq-a">
+              <div class="code-block" style="margin-top:0.5rem;">
+                <div class="code-header"><span>FIX</span><button class="code-copy">COPY</button></div>
+                <div class="code-body"><span class="cmd-prompt">$</span> uv run playwright install --with-deps chromium
+                </div>
+              </div>
+              If the download hangs or fails, check your internet connection and proxy settings. On corporate networks,
+              you may need to set <code>HTTPS_PROXY</code>.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q"><span>Browser opens but closes immediately without capturing session</span><span
+                class="faq-icon">+</span></button>
+            <div class="faq-a">
+              The 5-minute timeout may have expired before you completed login, or Instagram served an unexpected
+              redirect. Check if Instagram is requiring CAPTCHA or a trust confirmation. Try Session ID authentication
+              (Method B) as an alternative — it does not require the browser.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q"><span>Session ID authentication fails with "invalid session"</span><span
+                class="faq-icon">+</span></button>
+            <div class="faq-a">
+              Ensure you copied the complete <code>sessionid</code> cookie value. It typically looks like
+              <code>12345678%3AaBcDeFgH%3A12</code> — percent-encoded with <code>%3A</code> separators. Do not include
+              surrounding quotes or the cookie name ("sessionid="). Open a fresh DevTools window after loading
+              instagram.com to get the most current value.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q"><span>Startup immediately shows Auth Screen despite recent login</span><span
+                class="faq-icon">+</span></button>
+            <div class="faq-a">
+              Instagram sessions can be invalidated server-side without warning (password change, suspicious activity,
+              too many concurrent logins). This is expected behavior — re-authenticate using Browser Login or a fresh
+              Session ID value from your browser.
+            </div>
+          </div>
+        </div>
+
+        <!-- Category: Pipeline -->
+        <h2 style="font-family:var(--font-ui);font-size:1.4rem;font-weight:700;color:var(--cyan);margin-bottom:1rem;">⚡
+          Pipeline &amp; Scraping Errors</h2>
+        <div class="faq-list" style="margin-bottom:2.5rem;">
+          <div class="faq-item">
+            <button class="faq-q"><span>Pipeline stops with no messages found</span><span
+                class="faq-icon">+</span></button>
+            <div class="faq-a">
+              The selected Mode's FilterSet may not match any messages in this thread. For example, Mode A only captures
+              media-type messages — a text-only conversation will yield zero results. Switch to Mode C (All Content) to
+              capture everything. Also check if the thread has any messages sent by <em>your</em> account — only
+              outgoing messages are scraped.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q"><span>Unsend fails with "Item already deleted" error</span><span
+                class="faq-icon">+</span></button>
+            <div class="faq-a">
+              The message was already unsent from another client (the Instagram app or website) before Thread Vault
+              reached it. The row is marked <code>is_deleted=1</code> in the database automatically. This is non-fatal —
+              the pipeline continues to the next item.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q"><span>Scraper freezes mid-way through a large conversation</span><span
+                class="faq-icon">+</span></button>
+            <div class="faq-a">
+              This is usually a rate limit 429 response triggering the backoff. Watch the dashboard for the countdown
+              bar — if it appears, the scraper is in a wait stage. If there is no countdown and the pipeline appears
+              truly frozen, press Stop, then re-launch — the cursor is saved so it will resume from where it stopped.
+            </div>
+          </div>
+        </div>
+
+        <!-- Category: Database -->
+        <h2 style="font-family:var(--font-ui);font-size:1.4rem;font-weight:700;color:var(--cyan);margin-bottom:1rem;">💾
+          Database Errors</h2>
+        <div class="faq-list" style="margin-bottom:2.5rem;">
+          <div class="faq-item">
+            <button class="faq-q"><span>"database is locked" error</span><span class="faq-icon">+</span></button>
+            <div class="faq-a">
+              <div class="code-block" style="margin-top:0.5rem;">
+                <div class="code-header"><span>DIAGNOSE</span><button class="code-copy">COPY</button></div>
+                <div class="code-body"><span class="cmd-comment"># Find what process holds the lock</span>
+                  <span class="cmd-comment"># Linux/macOS:</span>
+                  <span class="cmd-prompt">$</span> fuser data/vault.db
+
+                  <span class="cmd-comment"># Windows:</span>
+                  <span class="cmd-prompt">PS&gt;</span> handle.exe data\vault.db
+                </div>
+              </div>
+              Kill the conflicting process and retry. Thread Vault's 5-second busy timeout should handle brief locks,
+              but concurrent instances of the app will contend on write operations.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q"><span>SQLite file is corrupt / cannot open database</span><span
+                class="faq-icon">+</span></button>
+            <div class="faq-a">
+              <div class="code-block" style="margin-top:0.5rem;">
+                <div class="code-header"><span>RECOVER OR RESET</span><button class="code-copy">COPY</button></div>
+                <div class="code-body"><span class="cmd-comment"># Try SQLite's built-in integrity check</span>
+                  <span class="cmd-prompt">$</span> sqlite3 data/vault.db "PRAGMA integrity_check;"
+
+                  <span class="cmd-comment"># If corrupt, delete and let Thread Vault recreate it</span>
+                  <span class="cmd-prompt">$</span> rm data/vault.db
+                  <span class="cmd-comment"># Thread Vault will auto-create a fresh database on next launch</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category: TUI/Rendering -->
+        <h2 style="font-family:var(--font-ui);font-size:1.4rem;font-weight:700;color:var(--cyan);margin-bottom:1rem;">🖥
+          TUI Rendering Issues</h2>
+        <div class="faq-list" style="margin-bottom:2.5rem;">
+          <div class="faq-item">
+            <button class="faq-q"><span>Garbled characters, broken boxes, or missing symbols</span><span
+                class="faq-icon">+</span></button>
+            <div class="faq-a">
+              Your terminal does not support full Unicode or box-drawing characters. Solutions:
+              <ul style="line-height:2;padding-left:1.5rem;margin-top:0.5rem;">
+                <li><strong>Windows:</strong> Switch to Windows Terminal (from Microsoft Store)</li>
+                <li><strong>macOS:</strong> Use iTerm2 or Terminal.app with UTF-8 encoding set</li>
+                <li><strong>Linux:</strong> Use Alacritty, Kitty, or any modern VTE-based terminal</li>
+                <li><strong>All:</strong> Set terminal font to a Nerd Font (Cascadia Code NF, FiraCode NF, JetBrains
+                  Mono NL)</li>
+              </ul>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q"><span>Colors look wrong or missing (monochrome output)</span><span
+                class="faq-icon">+</span></button>
+            <div class="faq-a">
+              Set the <code>COLORTERM</code> environment variable:
+              <div class="code-block" style="margin-top:0.75rem;">
+                <div class="code-header"><span>FIX</span><button class="code-copy">COPY</button></div>
+                <div class="code-body"><span class="cmd-comment"># Linux/macOS</span>
+                  <span class="cmd-prompt">$</span> export COLORTERM=truecolor
+                  <span class="cmd-prompt">$</span> uv run python -m app
+
+                  <span class="cmd-comment"># Or add to ~/.bashrc / ~/.zshrc permanently:</span>
+                  export COLORTERM=truecolor
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q"><span>TUI layout is squashed or columns overlap</span><span
+                class="faq-icon">+</span></button>
+            <div class="faq-a">
+              Thread Vault's dashboard is designed for a minimum terminal width of 120 columns. Check your current size
+              with <code>tput cols</code>. Resize your terminal window wider, or reduce the font size to fit more
+              columns. The TUI will re-layout automatically when the window is resized.
+            </div>
+          </div>
+        </div>
+
+        <!-- Logs -->
+        <h2 style="font-family:var(--font-ui);font-size:1.4rem;font-weight:700;color:var(--cyan);margin-bottom:1rem;">📄
+          Collecting Debug Information</h2>
+        <div class="code-block reveal" style="margin-bottom:2rem;">
+          <div class="code-header"><span>DEBUG MODE</span><button class="code-copy">COPY</button></div>
+          <div class="code-body"><span class="cmd-comment"># Run pytest with full output for test failures</span>
+            <span class="cmd-prompt">$</span> uv run pytest -v --tb=long
+
+            <span class="cmd-comment"># Textual debug log (writes textual.log to cwd)</span>
+            <span class="cmd-prompt">$</span> TEXTUAL=debug uv run python -m app
+
+            <span class="cmd-comment"># Check Python path and environment</span>
+            <span class="cmd-prompt">$</span> uv run python -c "import sys; print(sys.executable); print(sys.version)"
+          </div>
+        </div>
+
+        <div class="privacy-box reveal">
+          <span class="privacy-icon">💬</span>
+          <div class="privacy-text">
+            <strong>Still stuck?</strong> Open an issue on the GitHub repository with: your OS and version, Python
+            version (<code>python --version</code>), the full error output, and the output of
+            <code>uv run pytest -v</code>. The more context you provide, the faster a fix can be identified.
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">◈ THREAD VAULT CLI v1.0.0</div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="quickstart.html">Quickstart</a>
+        <a href="authentication.html">Auth</a>
+        <a href="usage.html">Usage</a>
+        <a href="faq.html">FAQ</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+      <div class="footer-meta">MIT LICENSE</div>
+    </div>
+  </footer>
+  <script src="../assets/js/main.js"></script>
+</body>
+
+</html>
