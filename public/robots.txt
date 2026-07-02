@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://grep-many.github.io/thread-vault-cli/sitemap.xml
