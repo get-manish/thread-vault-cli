@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Thread Vault CLI — A cyberpunk terminal console for auditing, archiving, and programmatically unsending Instagram Direct Messages. Built with Python 3.14+ and Textual TUI.">
+  <meta name="keywords" content="Thread Vault CLI, Instagram DM, terminal, Python, TUI, privacy, unsend, scraper">
+  <meta name="theme-color" content="#00e5c8">
+
+  <!-- Favicons and PWA Icons -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Thread Vault CLI — Cyberpunk Intelligence DM Console">
+  <meta property="og:description"
+    content="Terminal-based intelligence console for auditing, archiving, and unsending Instagram DMs with full session data isolation.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://grep-many.github.io/thread-vault-cli/index.html">
+  <meta property="og:image" content="https://grep-many.github.io/thread-vault-cli/assets/img/icon-512.png">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://grep-many.github.io/thread-vault-cli/index.html">
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Thread Vault CLI",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Windows, macOS, Linux",
+    "description": "Cyberpunk terminal console for auditing, archiving, and unsending Instagram DMs",
+    "softwareVersion": "4.0.0",
+    "programmingLanguage": "Python",
+    "license": "https://opensource.org/licenses/MIT"
+  }
+  </script>
+
+  <title>Thread Vault CLI — Cyberpunk Intelligence DM Console</title>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+
+  <!-- Scanline effect -->
+  <div class="scanline" aria-hidden="true"></div>
+
+  <!-- NAV -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="nav-logo" href="index.html">◈ THREAD VAULT CLI</a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#modes">Modes</a>
+        <a href="#architecture">Architecture</a>
+        <a href="docs/quickstart.html">Quickstart</a>
+        <a href="docs/authentication.html">Auth</a>
+        <a href="docs/usage.html">Usage</a>
+        <a href="docs/faq.html">FAQ</a>
+        <a href="docs/platform-setup.html">Setup</a>
+      </div>
+            <button class="nav-hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-drawer">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <a class="nav-cta" href="downloads.html">⬇ Download</a>
+    </div>
+  </nav>
+  <nav class="nav-drawer" id="nav-drawer" aria-label="Mobile navigation">
+        <a href="#features">Features</a>
+        <a href="#modes">Modes</a>
+        <a href="#architecture">Architecture</a>
+        <a href="docs/quickstart.html">Quickstart</a>
+        <a href="docs/authentication.html">Auth</a>
+        <a href="docs/usage.html">Usage</a>
+        <a href="docs/faq.html">FAQ</a>
+        <a href="docs/platform-setup.html">Setup</a>
+        <a href="downloads.html" class="nav-drawer-cta">⬇ Download</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-content">
+      <div class="hero-badge">v1.0.0 — MIT License — Python 3.12+</div>
+      <pre class="hero-ascii" aria-hidden="true">████████╗██╗  ██╗██████╗ ███████╗ █████╗ ██████╗
+╚══██╔══╝██║  ██║██╔══██╗██╔════╝██╔══██╗██╔══██╗
+   ██║   ███████║██████╔╝█████╗  ███████║██║  ██║
+   ██║   ██╔══██║██╔══██╗██╔══╝  ██╔══██║██║  ██║
+   ██║   ██║  ██║██║  ██║███████╗██║  ██║██████╔╝
+   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═════╝
+          ██╗   ██╗ █████╗ ██╗   ██╗██╗  ████████╗
+          ██║   ██║██╔══██╗██║   ██║██║  ╚══██╔══╝
+          ██║   ██║███████║██║   ██║██║     ██║
+          ╚██╗ ██╔╝██╔══██║██║   ██║██║     ██║
+           ╚████╔╝ ██║  ██║╚██████╔╝███████╗██║
+            ╚═══╝  ╚═╝  ╚═╝ ╚═════╝ ╚══════╝╚═╝</pre>
+
+      <h1 id="hero-title" class="hero-title">Cyberpunk Intelligence DM Console</h1>
+      <p class="hero-desc">
+        A terminal-based privacy control system for <em>auditing, archiving, and unsending</em> Instagram Direct
+        Messages.
+        Built with Python 3.12+ and the Textual TUI framework — runs entirely offline with zero external data
+        transmission.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="downloads.html">⬇ Download v1.0.0</a>
+        <a class="btn-outline" href="docs/quickstart.html">Quick Start →</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-value">3</span>
+          <span class="hero-stat-label">Scrape Modes</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-value">23</span>
+          <span class="hero-stat-label">Test Suite</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-value">100%</span>
+          <span class="hero-stat-label">Offline Storage</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-value">MIT</span>
+          <span class="hero-stat-label">License</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" aria-labelledby="features-title">
+    <div class="section-inner">
+      <p class="section-label">Core Capabilities</p>
+      <h2 class="section-title" id="features-title">What <span>Thread Vault</span> Does</h2>
+      <p class="section-desc">A complete privacy toolkit for your Instagram DM history — scrape, inspect, and unsend at
+        terminal speed.</p>
+
+      <div class="cards-grid">
+        <div class="card reveal">
+          <span class="card-icon">🚀</span>
+          <h3 class="card-title">Silent Multi-Boot Validation</h3>
+          <p class="card-desc">On startup, Thread Vault silently probes cached credentials against the Instagram inbox
+            API. Valid sessions route directly to the thread explorer. Expired sessions are cleared and the re-auth
+            panel is shown automatically — no manual intervention needed.</p>
+        </div>
+
+        <div class="card reveal">
+          <span class="card-icon">⚡</span>
+          <h3 class="card-title">Async Concurrent Pipeline</h3>
+          <p class="card-desc">A parallel scraper worker and unsend worker run concurrently over a shared
+            <code>asyncio.Queue</code>. Scraped messages are pushed into the queue immediately — the unsend worker
+            begins processing while scraping is still in progress, maximizing throughput.
+          </p>
+        </div>
+
+        <div class="card reveal">
+          <span class="card-icon">🔒</span>
+          <h3 class="card-title">Session Data Isolation</h3>
+          <p class="card-desc">All scraped messages, cursor indexes, and cache files are swept from disk immediately
+            upon logout or dashboard exit. Zero-persistence policy means your DM data never lingers beyond the active
+            session.</p>
+        </div>
+
+        <div class="card reveal">
+          <span class="card-icon">⏳</span>
+          <h3 class="card-title">Adaptive Rate-Limit Backoff</h3>
+          <p class="card-desc">Instagram's 429 rate limits are handled with exponential backoff and jitter — wait times
+            expand dynamically across five cooldown stages (30s → 60s → 120s → 300s → 600s) with ±20% jitter. A live
+            countdown progress bar in the dashboard tracks remaining wait time.</p>
+        </div>
+
+        <div class="card reveal">
+          <span class="card-icon">🧬</span>
+          <h3 class="card-title">Dynamic Scoping Modes</h3>
+          <p class="card-desc">Three configurable scrape modes let you target exactly what you need — media only, text
+            only, or everything. Modes filter at the pipeline level, meaning only the selected content types are queued
+            for processing.</p>
+        </div>
+
+        <div class="card reveal">
+          <span class="card-icon">💾</span>
+          <h3 class="card-title">Local SQLite with WAL Mode</h3>
+          <p class="card-desc">Scraped messages are written to a local SQLite database at <code>data/vault.db</code>
+            using WAL (Write-Ahead Logging) for concurrent access, with a 5-second busy timeout. Four tables: threads,
+            scraped_messages, scrape_progress, and unsend_progress.</p>
+        </div>
+
+        <div class="card reveal">
+          <span class="card-icon">🎨</span>
+          <h3 class="card-title">Cyberpunk TUI Interface</h3>
+          <p class="card-desc">Built on the modern Textual framework with custom CSS cyberpunk neon themes,
+            glassmorphism gradients, ASCII art logos, queue node visualizers, rate-limit countdown widgets, and a fully
+            responsive multi-panel layout.</p>
+        </div>
+
+        <div class="card reveal">
+          <span class="card-icon">🔑</span>
+          <h3 class="card-title">Dual Authentication Paths</h3>
+          <p class="card-desc">Authenticate via a headed Chromium browser (Playwright captures cookies automatically) or
+            by pasting a raw <code>sessionid</code> value directly from browser DevTools. Both methods write to the same
+            <code>cache/session.json</code> file atomically.
+          </p>
+        </div>
+
+        <div class="card reveal">
+          <span class="card-icon">🧪</span>
+          <h3 class="card-title">Comprehensive Test Suite</h3>
+          <p class="card-desc">23 fully offline automated tests covering auth flow boot sequences, cache file I/O, data
+            isolation and purge lifecycle, HTTP and unsend worker backoff, and scraping mode filters — all runnable with
+            a single <code>uv run pytest</code> command.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCRAPE MODES -->
+  <section id="modes" aria-labelledby="modes-title">
+    <div class="section-inner">
+      <p class="section-label">Content Scoping</p>
+      <h2 class="section-title" id="modes-title"><span>Scrape Modes</span> Explained</h2>
+      <p class="section-desc">Three precision modes give you full control over which message types are scraped and
+        queued for unsending.</p>
+
+      <div class="mode-cards">
+        <div class="mode-card mode-a reveal">
+          <span class="mode-badge">MODE A — KEY 1</span>
+          <h3 class="mode-title">Media Archive</h3>
+          <p class="mode-desc">Targets exclusively media-type messages. Text content and captions are recursively
+            stripped from all payloads before storage. Ideal for removing photos, videos, voice notes, and disappearing
+            media.</p>
+          <div class="mode-types">
+            <span class="type-tag">media</span>
+            <span class="type-tag">voice_media</span>
+            <span class="type-tag">clip</span>
+            <span class="type-tag">reel_share</span>
+            <span class="type-tag">story_share</span>
+            <span class="type-tag">link</span>
+            <span class="type-tag">animated_media</span>
+            <span class="type-tag">raven_media</span>
+            <span class="type-tag">felix_share</span>
+            <span class="type-tag">placeholder</span>
+          </div>
+        </div>
+
+        <div class="mode-card mode-b reveal">
+          <span class="mode-badge">MODE B — KEY 2</span>
+          <h3 class="mode-title">Text &amp; Unclassified</h3>
+          <p class="mode-desc">Targets text messages and any unclassified fallback payload types. Also includes media
+            types as secondary targets. Useful for scrubbing written conversations while preserving media.</p>
+          <div class="mode-types">
+            <span class="type-tag">text</span>
+            <span class="type-tag">+ all Media types</span>
+          </div>
+        </div>
+
+        <div class="mode-card mode-c reveal">
+          <span class="mode-badge">MODE C — KEY 3</span>
+          <h3 class="mode-title">All Content</h3>
+          <p class="mode-desc">Complete, unfiltered conversation archival. Every message type is scraped and queued
+            regardless of classification. The most thorough option for full conversation cleanup or audit.</p>
+          <div class="mode-types">
+            <span class="type-tag">all types</span>
+            <span class="type-tag">text</span>
+            <span class="type-tag">media</span>
+            <span class="type-tag">voice</span>
+            <span class="type-tag">links</span>
+            <span class="type-tag">reels</span>
+            <span class="type-tag">GIFs</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="warn-box reveal" style="margin-top:2rem;">
+        <span>⚠</span>
+        <span><strong style="color:var(--amber)">Note:</strong> Mode A strips text/caption keys recursively from all
+          payloads before writing to the SQLite database. This is by design — Mode A focuses exclusively on the
+          binary/media metadata, not textual content.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCHITECTURE -->
+  <section id="architecture" aria-labelledby="arch-title">
+    <div class="section-inner">
+      <p class="section-label">System Design</p>
+      <h2 class="section-title" id="arch-title">Architecture <span>Overview</span></h2>
+      <p class="section-desc">Four distinct layers coordinate through asyncio tasks — never blocking the Textual event
+        loop.</p>
+
+      <div class="arch-diagram reveal">
+        <div class="arch-layers">
+          <div class="arch-layer">
+            <div class="arch-layer-title">🖥 TUI Screen Stack</div>
+            <div class="arch-nodes">
+              <div class="arch-node ui" title="app.py — Root VaultApp controller">VaultApp</div>
+              <div class="arch-node ui" title="screens/auth.py — StartupScreen">StartupScreen</div>
+              <div class="arch-node ui" title="screens/auth.py — AuthScreen">AuthScreen</div>
+              <div class="arch-node ui" title="screens/explorer.py — ThreadExplorerScreen">ThreadExplorer</div>
+              <div class="arch-node ui" title="screens/detail.py — ThreadDetailScreen">ThreadDetail</div>
+              <div class="arch-node ui" title="screens/review.py — ScrapeReviewScreen">ScrapeReview</div>
+            </div>
+          </div>
+
+          <div class="arch-arrows">
+            <span class="arch-arrow">↓</span>
+            <span class="arch-arrow">↓</span>
+            <span class="arch-arrow">↓</span>
+          </div>
+
+          <div class="arch-layer">
+            <div class="arch-layer-title">⚡ Async Pipeline (pipeline.py)</div>
+            <div class="arch-nodes">
+              <div class="arch-node core" title="pipeline.py — scrape_worker">ScraperWorker</div>
+              <div class="arch-node core" title="asyncio.Queue bridge">asyncio.Queue</div>
+              <div class="arch-node core" title="pipeline.py — unsend_worker">UnsendWorker</div>
+              <div class="arch-node core" title="pipeline.py — RateLimitManager">RateLimitMgr</div>
+            </div>
+          </div>
+
+          <div class="arch-arrows">
+            <span class="arch-arrow">↓</span>
+            <span class="arch-arrow">↓</span>
+          </div>
+
+          <div class="arch-layer">
+            <div class="arch-layer-title">🌐 Network Layer</div>
+            <div class="arch-nodes">
+              <div class="arch-node network" title="http.py — IGHttpClient">IGHttpClient</div>
+              <div class="arch-node network" title="auth.py — Playwright browser">Playwright Browser</div>
+            </div>
+          </div>
+
+          <div class="arch-arrows">
+            <span class="arch-arrow">↓</span>
+          </div>
+
+          <div class="arch-layer">
+            <div class="arch-layer-title">💾 Storage Layer</div>
+            <div class="arch-nodes">
+              <div class="arch-node storage" title="db.py — SQLite WAL">SQLite (vault.db)</div>
+              <div class="arch-node storage" title="cache.py — JSON atomic writes">JSON Cache</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col" style="margin-top:3rem;">
+        <div class="reveal">
+          <h3 style="font-family:var(--font-ui);font-size:1.1rem;font-weight:700;color:var(--cyan);margin-bottom:1rem;">
+            Screen Flow</h3>
+          <p style="font-size:0.88rem;color:var(--text-mid);line-height:1.8;">
+            VaultApp starts → <strong>StartupScreen</strong> silently validates cached credentials → routes to
+            <strong>ThreadExplorerScreen</strong> (success) or <strong>AuthScreen</strong> (fail/no session) →
+            select a thread → <strong>ThreadDetailScreen</strong> for mode selection →
+            <strong>ScrapeReviewScreen</strong> for pipeline control.
+          </p>
+        </div>
+        <div class="reveal">
+          <h3 style="font-family:var(--font-ui);font-size:1.1rem;font-weight:700;color:var(--cyan);margin-bottom:1rem;">
+            Pipeline Flow</h3>
+          <p style="font-size:0.88rem;color:var(--text-mid);line-height:1.8;">
+            <strong>ScraperWorker</strong> paginates the Instagram thread API, filters by active mode, writes
+            to SQLite (archival), and pushes items to the <code>asyncio.Queue</code>.
+            <strong>UnsendWorker</strong> consumes queue items, calls the unsend API, marks rows as deleted,
+            and defers to <strong>RateLimitManager</strong> on 429 responses.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK INSTALL -->
+  <section id="install" aria-labelledby="install-title">
+    <div class="section-inner">
+      <p class="section-label">Get Running Fast</p>
+      <h2 class="section-title" id="install-title">Installation in <span>3 Steps</span></h2>
+      <p class="section-desc">Requires Python 3.12+ and <code>uv</code> package manager. Full platform guides available
+        for Windows, macOS, and Linux.</p>
+
+      <div style="max-width:720px;margin:0 auto;">
+        <div class="steps">
+          <div class="step reveal">
+            <div class="step-num">01</div>
+            <div class="step-content">
+              <div class="step-title">Clone the repository</div>
+              <div class="step-desc">Get the source code from GitHub.</div>
+              <div class="code-block">
+                <div class="code-header">
+                  <span>BASH</span>
+                  <button class="code-copy" aria-label="Copy command">COPY</button>
+                </div>
+                <div class="code-body"><span class="cmd-prompt">$</span> git clone
+                  https://github.com/grep-many/thread-vault-cli.git
+                  <span class="cmd-prompt">$</span> cd thread-vault-cli
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="step reveal">
+            <div class="step-num">02</div>
+            <div class="step-content">
+              <div class="step-title">Sync dependencies with uv</div>
+              <div class="step-desc">Installs all Python dependencies (Textual, httpx, Playwright, Pydantic, orjson,
+                Rich, Typer) from the lockfile.</div>
+              <div class="code-block">
+                <div class="code-header">
+                  <span>BASH</span>
+                  <button class="code-copy" aria-label="Copy command">COPY</button>
+                </div>
+                <div class="code-body"><span class="cmd-prompt">$</span> uv sync</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="step reveal">
+            <div class="step-num">03</div>
+            <div class="step-content">
+              <div class="step-title">Install Chromium (one-time)</div>
+              <div class="step-desc">Required for Browser Authentication mode. Downloads the Playwright-managed Chromium
+                binary. Only needed once per machine.</div>
+              <div class="code-block">
+                <div class="code-header">
+                  <span>BASH</span>
+                  <button class="code-copy" aria-label="Copy command">COPY</button>
+                </div>
+                <div class="code-body"><span class="cmd-prompt">$</span> uv run playwright install --with-deps chromium
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="code-block reveal" style="margin-top:2rem;">
+          <div class="code-header">
+            <span>LAUNCH THREAD VAULT</span>
+            <button class="code-copy" aria-label="Copy command">COPY</button>
+          </div>
+          <div class="code-body"><span class="cmd-prompt">$</span> uv run python -m app</div>
+        </div>
+
+        <div class="privacy-box reveal">
+          <span class="privacy-icon">🔒</span>
+          <div class="privacy-text"><strong>Privacy guarantee:</strong> Thread Vault CLI stores all scraped data
+            exclusively in <code>data/vault.db</code> on your local filesystem. No data is uploaded to external servers.
+            All cached session credentials and database records are automatically purged upon logout or dashboard exit.
+          </div>
+        </div>
+
+        <div style="text-align:center;margin-top:2rem;" class="reveal">
+          <a class="btn-outline" href="docs/platform-setup.html">Platform-specific setup guides →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEYBINDINGS -->
+  <section id="keybindings" aria-labelledby="kb-title">
+    <div class="section-inner">
+      <p class="section-label">Interface Controls</p>
+      <h2 class="section-title" id="kb-title">Keyboard <span>Shortcuts</span></h2>
+      <p class="section-desc">Thread Vault CLI is fully keyboard-driven. Every action is accessible without a mouse.</p>
+
+      <div class="reveal">
+        <table class="kb-table" role="table" aria-label="Keyboard shortcuts">
+          <thead>
+            <tr>
+              <th scope="col">Key / Shortcut</th>
+              <th scope="col">Screen Context</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><kbd class="kb-key">ctrl + c</kbd></td>
+              <td>Global</td>
+              <td>Immediately quit the application</td>
+            </tr>
+            <tr>
+              <td><kbd class="kb-key">escape</kbd></td>
+              <td>Screen Stack</td>
+              <td>Return to the previous screen</td>
+            </tr>
+            <tr>
+              <td><kbd class="kb-key">r</kbd></td>
+              <td>Thread Explorer</td>
+              <td>Reload thread directory from Instagram API</td>
+            </tr>
+            <tr>
+              <td><kbd class="kb-key">ctrl + f</kbd></td>
+              <td>Explorer / Dashboard</td>
+              <td>Focus the search bar</td>
+            </tr>
+            <tr>
+              <td><kbd class="kb-key">1</kbd> / <kbd class="kb-key">2</kbd> / <kbd class="kb-key">3</kbd></td>
+              <td>Scope Selector</td>
+              <td>Choose Mode A, B, or C</td>
+            </tr>
+            <tr>
+              <td><kbd class="kb-key">p</kbd></td>
+              <td>Scrape Dashboard</td>
+              <td>Start automatic parallel pipeline (Scrape + Unsend)</td>
+            </tr>
+            <tr>
+              <td><kbd class="kb-key">s</kbd></td>
+              <td>Scrape Dashboard</td>
+              <td>Manually scrape conversation targets</td>
+            </tr>
+            <tr>
+              <td><kbd class="kb-key">u</kbd></td>
+              <td>Scrape Dashboard</td>
+              <td>Manually unsend checked messages</td>
+            </tr>
+            <tr>
+              <td><kbd class="kb-key">space</kbd></td>
+              <td>Scrape Dashboard</td>
+              <td>Toggle selection on highlighted table row</td>
+            </tr>
+            <tr>
+              <td><kbd class="kb-key">ctrl + a</kbd></td>
+              <td>Scrape Dashboard</td>
+              <td>Select or clear all filtered table items</td>
+            </tr>
+            <tr>
+              <td><kbd class="kb-key">x</kbd></td>
+              <td>Scrape Dashboard</td>
+              <td>Reset pagination cursors (re-scrape from page 1)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLATFORM LINKS -->
+  <section id="platforms" aria-labelledby="plat-title">
+    <div class="section-inner" style="text-align:center;">
+      <p class="section-label">Platform Support</p>
+      <h2 class="section-title" id="plat-title">Setup Guides for <span>Every Platform</span></h2>
+      <p class="section-desc">Dedicated installation and configuration instructions for your operating system.</p>
+
+      <div class="platform-grid reveal">
+        <a class="platform-card" href="docs/platform-setup.html#windows">
+          <div class="platform-icon">🪟</div>
+          <div class="platform-name">Windows</div>
+          <p style="font-size:0.8rem;color:var(--text-dim);margin-top:0.5rem;">Windows 10/11, PowerShell, winget/scoop
+          </p>
+        </a>
+        <a class="platform-card" href="docs/platform-setup.html#macos">
+          <div class="platform-icon">🍎</div>
+          <div class="platform-name">macOS</div>
+          <p style="font-size:0.8rem;color:var(--text-dim);margin-top:0.5rem;">macOS 12+, Homebrew, Terminal/iTerm2</p>
+        </a>
+        <a class="platform-card" href="docs/platform-setup.html#linux">
+          <div class="platform-icon">🐧</div>
+          <div class="platform-name">Linux</div>
+          <p style="font-size:0.8rem;color:var(--text-dim);margin-top:0.5rem;">Ubuntu 20.04+, Debian, Fedora, Arch</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">◈ THREAD VAULT CLI v1.0.0</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="docs/quickstart.html">Quickstart</a>
+        <a href="docs/authentication.html">Auth</a>
+        <a href="docs/usage.html">Usage</a>
+        <a href="docs/faq.html">FAQ</a>
+        <a href="docs/platform-setup.html">Setup</a>
+        <a href="docs/privacy.html">Privacy</a>
+        <a href="downloads.html">Download</a>
+      </div>
+      <div class="footer-meta">MIT LICENSE — BUILT WITH PYTHON + TEXTUAL</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>
