@@ -1,278 +1,458 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Thread Vault CLI Quickstart — get up and running in minutes with Python 3.13+ and uv."
+    />
+    <meta name="theme-color" content="#00e5c8" />
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description"
-    content="Thread Vault CLI Quickstart — get up and running in minutes with Python 3.12+ and uv.">
-  <meta name="theme-color" content="#00e5c8">
+    <!-- Favicons and PWA Icons -->
+    <link rel="icon" type="image/x-icon" href="../favicon.ico" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="../assets/img/favicon-16x16.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="../assets/img/favicon-32x32.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="../assets/img/apple-touch-icon.png"
+    />
 
-  <!-- Favicons and PWA Icons -->
-  <link rel="icon" type="image/x-icon" href="../favicon.ico">
-  <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16x16.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32x32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+    <!-- Open Graph -->
+    <meta
+      property="og:title"
+      content="Quickstart Guide — Thread Vault CLI Docs"
+    />
+    <meta
+      property="og:description"
+      content="Get Thread Vault CLI running in under 5 minutes. Learn how to clone, sync dependencies, and start your first secure scrape session."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://grep-many.github.io/thread-vault-cli/docs/quickstart.html"
+    />
+    <meta
+      property="og:image"
+      content="https://grep-many.github.io/thread-vault-cli/assets/img/icon-512.png"
+    />
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="Quickstart Guide — Thread Vault CLI Docs">
-  <meta property="og:description"
-    content="Get Thread Vault CLI running in under 5 minutes. Learn how to clone, sync dependencies, and start your first secure scrape session.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://grep-many.github.io/thread-vault-cli/docs/quickstart.html">
-  <meta property="og:image" content="https://grep-many.github.io/thread-vault-cli/assets/img/icon-512.png">
+    <!-- Canonical URL -->
+    <link
+      rel="canonical"
+      href="https://grep-many.github.io/thread-vault-cli/docs/quickstart.html"
+    />
 
-  <!-- Canonical URL -->
-  <link rel="canonical" href="https://grep-many.github.io/thread-vault-cli/docs/quickstart.html">
+    <title>Quickstart — Thread Vault CLI Docs</title>
+    <link rel="stylesheet" href="../assets/css/main.css" />
+    <link rel="manifest" href="../manifest.json" />
+  </head>
 
-  <title>Quickstart — Thread Vault CLI Docs</title>
-  <link rel="stylesheet" href="../assets/css/main.css">
-  <link rel="manifest" href="../manifest.json">
-</head>
+  <body>
+    <div class="scanline" aria-hidden="true"></div>
 
-<body>
-  <div class="scanline" aria-hidden="true"></div>
-
-  <nav class="nav" role="navigation" aria-label="Main navigation">
-    <div class="nav-inner">
-      <a class="nav-logo" href="../index.html">◈ THREAD VAULT CLI</a>
-      <div class="nav-links">
-        <a href="../index.html#features">Features</a>
-        <a href="../index.html#modes">Modes</a>
-        <a href="../index.html#architecture">Architecture</a>
-        <a href="quickstart.html">Quickstart</a>
-        <a href="authentication.html">Auth</a>
-        <a href="usage.html">Usage</a>
-        <a href="faq.html">FAQ</a>
-        <a href="platform-setup.html">Setup</a>
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+      <div class="nav-inner">
+        <a class="nav-logo" href="../index.html">◈ THREAD VAULT CLI</a>
+        <div class="nav-links">
+          <a href="../index.html#features">Features</a>
+          <a href="../index.html#modes">Modes</a>
+          <a href="../index.html#architecture">Architecture</a>
+          <a href="quickstart.html">Quickstart</a>
+          <a href="authentication.html">Auth</a>
+          <a href="usage.html">Usage</a>
+          <a href="faq.html">FAQ</a>
+          <a href="platform-setup.html">Setup</a>
+        </div>
+        <button
+          class="nav-hamburger"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="nav-drawer"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <a class="nav-cta" href="../downloads.html">⬇ Download</a>
       </div>
-            <button class="nav-hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-drawer">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <a class="nav-cta" href="../downloads.html">⬇ Download</a>
-    </div>
-  </nav>
-  <nav class="nav-drawer" id="nav-drawer" aria-label="Mobile navigation">
-        <a href="../index.html#features">Features</a>
-        <a href="../index.html#modes">Modes</a>
-        <a href="../index.html#architecture">Architecture</a>
-        <a href="quickstart.html">Quickstart</a>
-        <a href="authentication.html">Auth</a>
-        <a href="usage.html">Usage</a>
-        <a href="faq.html">FAQ</a>
-        <a href="platform-setup.html">Setup</a>
-        <a href="../downloads.html" class="nav-drawer-cta">⬇ Download</a>
-  </nav>
+    </nav>
+    <nav class="nav-drawer" id="nav-drawer" aria-label="Mobile navigation">
+      <a href="../index.html#features">Features</a>
+      <a href="../index.html#modes">Modes</a>
+      <a href="../index.html#architecture">Architecture</a>
+      <a href="quickstart.html">Quickstart</a>
+      <a href="authentication.html">Auth</a>
+      <a href="usage.html">Usage</a>
+      <a href="faq.html">FAQ</a>
+      <a href="platform-setup.html">Setup</a>
+      <a href="../downloads.html" class="nav-drawer-cta">⬇ Download</a>
+    </nav>
 
-  <div style="padding-top:64px;">
-    <section style="padding-top:4rem;">
-      <div class="section-inner" style="max-width:860px;">
-        <div class="breadcrumb" style="margin-bottom:1rem;"><a href="../index.html">Home</a> › <a href="#">Docs</a> ›
-          Quickstart</div>
-
-        <h1
-          style="font-family:var(--font-ui);font-size:2.4rem;font-weight:700;color:var(--text-bright);margin-bottom:1rem;">
-          Quickstart <span style="color:var(--cyan)">Guide</span>
-        </h1>
-        <p style="font-size:1rem;color:var(--text-mid);line-height:1.8;margin-bottom:3rem;">
-          Get Thread Vault CLI running in under 5 minutes. This guide covers the fastest path from zero to your first
-          scrape session.
-        </p>
-
-        <!-- Prerequisites -->
-        <h2 style="font-family:var(--font-ui);font-size:1.5rem;font-weight:700;color:var(--cyan);margin-bottom:1rem;">
-          Prerequisites</h2>
-        <div class="cards-grid" style="grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2.5rem;">
-          <div class="card">
-            <span class="card-icon">🐍</span>
-            <h3 class="card-title">Python 3.12+</h3>
-            <p class="card-desc">Thread Vault requires Python 3.12 or newer. Check with <code>python --version</code>.
-              Download from <strong>python.org</strong> if needed.</p>
+    <div style="padding-top: 64px">
+      <section style="padding-top: 4rem">
+        <div class="section-inner" style="max-width: 860px">
+          <div class="breadcrumb" style="margin-bottom: 1rem">
+            <a href="../index.html">Home</a> › <a href="#">Docs</a> › Quickstart
           </div>
-          <div class="card">
-            <span class="card-icon">📦</span>
-            <h3 class="card-title">uv Package Manager</h3>
-            <p class="card-desc">The recommended way to install and run Thread Vault. Install with the one-liner below,
-              or use pip with a manual venv.</p>
+
+          <h1
+            style="
+              font-family: var(--font-ui);
+              font-size: 2.4rem;
+              font-weight: 700;
+              color: var(--text-bright);
+              margin-bottom: 1rem;
+            "
+          >
+            Quickstart <span style="color: var(--cyan)">Guide</span>
+          </h1>
+          <p
+            style="
+              font-size: 1rem;
+              color: var(--text-mid);
+              line-height: 1.8;
+              margin-bottom: 3rem;
+            "
+          >
+            Get Thread Vault CLI running in under 5 minutes. This guide covers
+            the fastest path from zero to your first scrape session.
+          </p>
+
+          <!-- Prerequisites -->
+          <h2
+            style="
+              font-family: var(--font-ui);
+              font-size: 1.5rem;
+              font-weight: 700;
+              color: var(--cyan);
+              margin-bottom: 1rem;
+            "
+          >
+            Prerequisites
+          </h2>
+          <div
+            class="cards-grid"
+            style="
+              grid-template-columns: 1fr 1fr;
+              gap: 1rem;
+              margin-bottom: 2.5rem;
+            "
+          >
+            <div class="card">
+              <span class="card-icon">🐍</span>
+              <h3 class="card-title">Python 3.13+</h3>
+              <p class="card-desc">
+                Thread Vault requires Python 3.13 or newer. Check with
+                <code>python --version</code>. Download from
+                <strong>python.org</strong> if needed.
+              </p>
+            </div>
+            <div class="card">
+              <span class="card-icon">📦</span>
+              <h3 class="card-title">uv Package Manager</h3>
+              <p class="card-desc">
+                The recommended way to install and run Thread Vault. Install
+                with the one-liner below, or use pip with a manual venv.
+              </p>
+            </div>
           </div>
-        </div>
 
-        <div class="code-block reveal">
-          <div class="code-header"><span>INSTALL UV (ALL PLATFORMS)</span><button class="code-copy">COPY</button></div>
-          <div class="code-body"><span class="cmd-comment"># macOS / Linux</span>
-            <span class="cmd-prompt">$</span> curl -LsSf https://astral.sh/uv/install.sh | sh
+          <div class="code-block reveal">
+            <div class="code-header">
+              <span>INSTALL UV (ALL PLATFORMS)</span
+              ><button class="code-copy">COPY</button>
+            </div>
+            <div class="code-body">
+              <span class="cmd-comment"># macOS / Linux</span>
+              <span class="cmd-prompt">$</span> curl -LsSf
+              https://astral.sh/uv/install.sh | sh
 
-            <span class="cmd-comment"># Windows (PowerShell)</span>
-            <span class="cmd-prompt">PS&gt;</span> powershell -c "irm https://astral.sh/uv/install.ps1 | iex"
+              <span class="cmd-comment"># Windows (PowerShell)</span>
+              <span class="cmd-prompt">PS&gt;</span> powershell -c "irm
+              https://astral.sh/uv/install.ps1 | iex"
+            </div>
           </div>
-        </div>
 
-        <!-- Step by step -->
-        <h2 style="font-family:var(--font-ui);font-size:1.5rem;font-weight:700;color:var(--cyan);margin:2.5rem 0 1rem;">
-          Full Installation</h2>
+          <!-- Step by step -->
+          <h2
+            style="
+              font-family: var(--font-ui);
+              font-size: 1.5rem;
+              font-weight: 700;
+              color: var(--cyan);
+              margin: 2.5rem 0 1rem;
+            "
+          >
+            Full Installation
+          </h2>
 
-        <div class="steps">
-          <div class="step reveal">
-            <div class="step-num">01</div>
-            <div class="step-content">
-              <div class="step-title">Clone the repository</div>
-              <div class="step-desc">Download the source code from GitHub.</div>
-              <div class="code-block">
-                <div class="code-header"><span>BASH</span><button class="code-copy">COPY</button></div>
-                <div class="code-body"><span class="cmd-prompt">$</span> git clone
-                  https://github.com/grep-many/thread-vault-cli.git
-                  <span class="cmd-prompt">$</span> cd thread-vault-cli
+          <div class="steps">
+            <div class="step reveal">
+              <div class="step-num">01</div>
+              <div class="step-content">
+                <div class="step-title">Clone the repository</div>
+                <div class="step-desc">
+                  Download the source code from GitHub.
+                </div>
+                <div class="code-block">
+                  <div class="code-header">
+                    <span>BASH</span><button class="code-copy">COPY</button>
+                  </div>
+                  <div class="code-body">
+                    <span class="cmd-prompt">$</span> git clone
+                    https://github.com/grep-many/thread-vault-cli.git
+                    <span class="cmd-prompt">$</span> cd thread-vault-cli
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="step reveal">
+              <div class="step-num">02</div>
+              <div class="step-content">
+                <div class="step-title">Sync dependencies</div>
+                <div class="step-desc">
+                  Installs all dependencies from the lock file. Creates a local
+                  virtual environment automatically.
+                </div>
+                <div class="code-block">
+                  <div class="code-header">
+                    <span>BASH</span><button class="code-copy">COPY</button>
+                  </div>
+                  <div class="code-body">
+                    <span class="cmd-prompt">$</span> uv sync
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="step reveal">
+              <div class="step-num">03</div>
+              <div class="step-content">
+                <div class="step-title">
+                  Install Chromium (for Browser Auth)
+                </div>
+                <div class="step-desc">
+                  One-time download of the Playwright-managed Chromium browser.
+                  Skip if you plan to use Session ID authentication only.
+                </div>
+                <div class="code-block">
+                  <div class="code-header">
+                    <span>BASH</span><button class="code-copy">COPY</button>
+                  </div>
+                  <div class="code-body">
+                    <span class="cmd-prompt">$</span> uv run playwright install
+                    --with-deps chromium
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="step reveal">
+              <div class="step-num">04</div>
+              <div class="step-content">
+                <div class="step-title">Launch Thread Vault CLI</div>
+                <div class="step-desc">
+                  Run the application. The TUI loads and the startup screen
+                  validates any cached session automatically.
+                </div>
+                <div class="code-block">
+                  <div class="code-header">
+                    <span>BASH</span><button class="code-copy">COPY</button>
+                  </div>
+                  <div class="code-body">
+                    <span class="cmd-prompt">$</span> uv run python -m app
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="step reveal">
-            <div class="step-num">02</div>
-            <div class="step-content">
-              <div class="step-title">Sync dependencies</div>
-              <div class="step-desc">Installs all dependencies from the lock file. Creates a local virtual environment
-                automatically.</div>
-              <div class="code-block">
-                <div class="code-header"><span>BASH</span><button class="code-copy">COPY</button></div>
-                <div class="code-body"><span class="cmd-prompt">$</span> uv sync</div>
-              </div>
+          <!-- First run walkthrough -->
+          <h2
+            style="
+              font-family: var(--font-ui);
+              font-size: 1.5rem;
+              font-weight: 700;
+              color: var(--cyan);
+              margin: 3rem 0 1rem;
+            "
+          >
+            Your First Session
+          </h2>
+          <p
+            style="
+              font-size: 0.9rem;
+              color: var(--text-mid);
+              line-height: 1.8;
+              margin-bottom: 1.5rem;
+            "
+          >
+            Once the application launches, here's what happens and what you do:
+          </p>
+
+          <div class="cards-grid" style="margin-bottom: 2.5rem">
+            <div class="card reveal">
+              <span class="card-icon">1️⃣</span>
+              <h3 class="card-title">Startup Screen</h3>
+              <p class="card-desc">
+                Thread Vault silently checks for a cached session in
+                <code>cache/session.json</code>. If none exists or it's expired,
+                you're routed to the Auth Screen. If valid, you go straight to
+                the Thread Explorer.
+              </p>
+            </div>
+            <div class="card reveal">
+              <span class="card-icon">2️⃣</span>
+              <h3 class="card-title">Authenticate</h3>
+              <p class="card-desc">
+                Press <kbd class="kb-key">A</kbd> for Browser Login (Chromium
+                opens, log in normally, cookies are captured automatically) or
+                <kbd class="kb-key">B</kbd> to paste your
+                <code>sessionid</code> cookie value.
+              </p>
+            </div>
+            <div class="card reveal">
+              <span class="card-icon">3️⃣</span>
+              <h3 class="card-title">Select a Thread</h3>
+              <p class="card-desc">
+                The Thread Explorer lists all your Instagram DM conversations.
+                Use arrow keys to navigate, <kbd class="kb-key">ctrl+f</kbd> to
+                search, <kbd class="kb-key">r</kbd> to reload from the API, then
+                Enter to select.
+              </p>
+            </div>
+            <div class="card reveal">
+              <span class="card-icon">4️⃣</span>
+              <h3 class="card-title">Choose a Scope Mode</h3>
+              <p class="card-desc">
+                The Thread Detail screen shows mode options. Press
+                <kbd class="kb-key">1</kbd> (Media Archive),
+                <kbd class="kb-key">2</kbd> (Text &amp; Unclassified), or
+                <kbd class="kb-key">3</kbd> (All Content). Confirm to enter the
+                Scrape Dashboard.
+              </p>
+            </div>
+            <div class="card reveal">
+              <span class="card-icon">5️⃣</span>
+              <h3 class="card-title">Run the Pipeline</h3>
+              <p class="card-desc">
+                In the Scrape Review Dashboard, press
+                <kbd class="kb-key">P</kbd> to start the automatic pipeline —
+                both the scraper and unsend worker run concurrently. Or use
+                <kbd class="kb-key">S</kbd> (scrape only) and
+                <kbd class="kb-key">U</kbd> (unsend only) for manual control.
+              </p>
+            </div>
+            <div class="card reveal">
+              <span class="card-icon">6️⃣</span>
+              <h3 class="card-title">Exit &amp; Data Purge</h3>
+              <p class="card-desc">
+                Pressing <kbd class="kb-key">Escape</kbd> from the dashboard
+                triggers the data isolation purge — all scraped rows, cursor
+                state, and cache files are deleted from disk. Your session is
+                clean.
+              </p>
             </div>
           </div>
 
-          <div class="step reveal">
-            <div class="step-num">03</div>
-            <div class="step-content">
-              <div class="step-title">Install Chromium (for Browser Auth)</div>
-              <div class="step-desc">One-time download of the Playwright-managed Chromium browser. Skip if you plan to
-                use Session ID authentication only.</div>
-              <div class="code-block">
-                <div class="code-header"><span>BASH</span><button class="code-copy">COPY</button></div>
-                <div class="code-body"><span class="cmd-prompt">$</span> uv run playwright install --with-deps chromium
-                </div>
-              </div>
+          <div class="warn-box reveal">
+            <span>⚠</span>
+            <div>
+              <strong style="color: var(--amber)"
+                >Data is not persistent by design.</strong
+              >
+              Thread Vault enforces Session Data Isolation — all scraped message
+              rows are deleted from <code>data/vault.db</code> when you exit the
+              dashboard or log out. If you need to retain data, export from the
+              SQLite database <em>before</em> exiting. See the
+              <a href="usage.html#export" style="color: var(--cyan)"
+                >Export Guide</a
+              >
+              for instructions.
             </div>
           </div>
 
-          <div class="step reveal">
-            <div class="step-num">04</div>
-            <div class="step-content">
-              <div class="step-title">Launch Thread Vault CLI</div>
-              <div class="step-desc">Run the application. The TUI loads and the startup screen validates any cached
-                session automatically.</div>
-              <div class="code-block">
-                <div class="code-header"><span>BASH</span><button class="code-copy">COPY</button></div>
-                <div class="code-body"><span class="cmd-prompt">$</span> uv run python -m app</div>
-              </div>
-            </div>
+          <!-- Next steps -->
+          <h2
+            style="
+              font-family: var(--font-ui);
+              font-size: 1.5rem;
+              font-weight: 700;
+              color: var(--cyan);
+              margin: 3rem 0 1rem;
+            "
+          >
+            Next Steps
+          </h2>
+          <div class="cards-grid">
+            <a
+              href="authentication.html"
+              class="card"
+              style="text-decoration: none; cursor: pointer"
+            >
+              <span class="card-icon">🔑</span>
+              <h3 class="card-title">Authentication Guide →</h3>
+              <p class="card-desc">
+                Detailed walkthrough of both Browser Login and Session ID
+                authentication methods.
+              </p>
+            </a>
+            <a
+              href="usage.html"
+              class="card"
+              style="text-decoration: none; cursor: pointer"
+            >
+              <span class="card-icon">🎮</span>
+              <h3 class="card-title">Full Usage Guide →</h3>
+              <p class="card-desc">
+                All dashboard features, manual vs automatic pipeline, rate
+                limiting, and export options.
+              </p>
+            </a>
+            <a
+              href="platform-setup.html"
+              class="card"
+              style="text-decoration: none; cursor: pointer"
+            >
+              <span class="card-icon">🖥</span>
+              <h3 class="card-title">Platform Setup →</h3>
+              <p class="card-desc">
+                OS-specific setup guides for Windows, macOS, and Linux with
+                troubleshooting sections.
+              </p>
+            </a>
           </div>
         </div>
-
-        <!-- First run walkthrough -->
-        <h2 style="font-family:var(--font-ui);font-size:1.5rem;font-weight:700;color:var(--cyan);margin:3rem 0 1rem;">
-          Your First Session</h2>
-        <p style="font-size:0.9rem;color:var(--text-mid);line-height:1.8;margin-bottom:1.5rem;">Once the application
-          launches, here's what happens and what you do:</p>
-
-        <div class="cards-grid" style="margin-bottom:2.5rem;">
-          <div class="card reveal">
-            <span class="card-icon">1️⃣</span>
-            <h3 class="card-title">Startup Screen</h3>
-            <p class="card-desc">Thread Vault silently checks for a cached session in <code>cache/session.json</code>.
-              If none exists or it's expired, you're routed to the Auth Screen. If valid, you go straight to the Thread
-              Explorer.</p>
-          </div>
-          <div class="card reveal">
-            <span class="card-icon">2️⃣</span>
-            <h3 class="card-title">Authenticate</h3>
-            <p class="card-desc">Press <kbd class="kb-key">A</kbd> for Browser Login (Chromium opens, log in normally,
-              cookies are captured automatically) or <kbd class="kb-key">B</kbd> to paste your <code>sessionid</code>
-              cookie value.</p>
-          </div>
-          <div class="card reveal">
-            <span class="card-icon">3️⃣</span>
-            <h3 class="card-title">Select a Thread</h3>
-            <p class="card-desc">The Thread Explorer lists all your Instagram DM conversations. Use arrow keys to
-              navigate, <kbd class="kb-key">ctrl+f</kbd> to search, <kbd class="kb-key">r</kbd> to reload from the API,
-              then Enter to select.</p>
-          </div>
-          <div class="card reveal">
-            <span class="card-icon">4️⃣</span>
-            <h3 class="card-title">Choose a Scope Mode</h3>
-            <p class="card-desc">The Thread Detail screen shows mode options. Press <kbd class="kb-key">1</kbd> (Media
-              Archive), <kbd class="kb-key">2</kbd> (Text &amp; Unclassified), or <kbd class="kb-key">3</kbd> (All
-              Content). Confirm to enter the Scrape Dashboard.</p>
-          </div>
-          <div class="card reveal">
-            <span class="card-icon">5️⃣</span>
-            <h3 class="card-title">Run the Pipeline</h3>
-            <p class="card-desc">In the Scrape Review Dashboard, press <kbd class="kb-key">P</kbd> to start the
-              automatic pipeline — both the scraper and unsend worker run concurrently. Or use <kbd
-                class="kb-key">S</kbd> (scrape only) and <kbd class="kb-key">U</kbd> (unsend only) for manual control.
-            </p>
-          </div>
-          <div class="card reveal">
-            <span class="card-icon">6️⃣</span>
-            <h3 class="card-title">Exit &amp; Data Purge</h3>
-            <p class="card-desc">Pressing <kbd class="kb-key">Escape</kbd> from the dashboard triggers the data
-              isolation purge — all scraped rows, cursor state, and cache files are deleted from disk. Your session is
-              clean.</p>
-          </div>
-        </div>
-
-        <div class="warn-box reveal">
-          <span>⚠</span>
-          <div>
-            <strong style="color:var(--amber)">Data is not persistent by design.</strong> Thread Vault enforces Session
-            Data Isolation — all scraped message rows are deleted from <code>data/vault.db</code> when you exit the
-            dashboard or log out. If you need to retain data, export from the SQLite database <em>before</em> exiting.
-            See the <a href="usage.html#export" style="color:var(--cyan)">Export Guide</a> for instructions.
-          </div>
-        </div>
-
-        <!-- Next steps -->
-        <h2 style="font-family:var(--font-ui);font-size:1.5rem;font-weight:700;color:var(--cyan);margin:3rem 0 1rem;">
-          Next Steps</h2>
-        <div class="cards-grid">
-          <a href="authentication.html" class="card" style="text-decoration:none;cursor:pointer;">
-            <span class="card-icon">🔑</span>
-            <h3 class="card-title">Authentication Guide →</h3>
-            <p class="card-desc">Detailed walkthrough of both Browser Login and Session ID authentication methods.</p>
-          </a>
-          <a href="usage.html" class="card" style="text-decoration:none;cursor:pointer;">
-            <span class="card-icon">🎮</span>
-            <h3 class="card-title">Full Usage Guide →</h3>
-            <p class="card-desc">All dashboard features, manual vs automatic pipeline, rate limiting, and export
-              options.</p>
-          </a>
-          <a href="platform-setup.html" class="card" style="text-decoration:none;cursor:pointer;">
-            <span class="card-icon">🖥</span>
-            <h3 class="card-title">Platform Setup →</h3>
-            <p class="card-desc">OS-specific setup guides for Windows, macOS, and Linux with troubleshooting sections.
-            </p>
-          </a>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <footer>
-    <div class="footer-inner">
-      <div class="footer-logo">◈ THREAD VAULT CLI v1.0.0</div>
-      <div class="footer-links">
-        <a href="../index.html">Home</a>
-        <a href="quickstart.html">Quickstart</a>
-        <a href="authentication.html">Auth</a>
-        <a href="usage.html">Usage</a>
-        <a href="faq.html">FAQ</a>
-        <a href="privacy.html">Privacy</a>
-      </div>
-      <div class="footer-meta">MIT LICENSE</div>
+      </section>
     </div>
-  </footer>
-  <script src="../assets/js/main.js"></script>
-</body>
 
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-logo">◈ THREAD VAULT CLI v1.0.0</div>
+        <div class="footer-links">
+          <a href="../index.html">Home</a>
+          <a href="quickstart.html">Quickstart</a>
+          <a href="authentication.html">Auth</a>
+          <a href="usage.html">Usage</a>
+          <a href="faq.html">FAQ</a>
+          <a href="privacy.html">Privacy</a>
+        </div>
+        <div class="footer-meta">MIT LICENSE</div>
+      </div>
+    </footer>
+    <script src="../assets/js/main.js"></script>
+  </body>
 </html>

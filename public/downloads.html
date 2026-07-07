@@ -1,238 +1,401 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Download Thread Vault CLI v1.0.0 — cyberpunk Instagram DM console for Windows, macOS, and Linux."
+    />
+    <meta name="theme-color" content="#00e5c8" />
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description"
-    content="Download Thread Vault CLI v1.0.0 — cyberpunk Instagram DM console for Windows, macOS, and Linux.">
-  <meta name="theme-color" content="#00e5c8">
+    <!-- Favicons and PWA Icons -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="assets/img/favicon-16x16.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="assets/img/favicon-32x32.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="assets/img/apple-touch-icon.png"
+    />
 
-  <!-- Favicons and PWA Icons -->
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-  <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16x16.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+    <!-- Open Graph -->
+    <meta
+      property="og:title"
+      content="Download Thread Vault CLI — Cyberpunk DM Console"
+    />
+    <meta
+      property="og:description"
+      content="Download Thread Vault CLI v1.0.0 stable release for Windows, macOS, and Linux. Built with Python 3.13+ and Textual."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://grep-many.github.io/thread-vault-cli/downloads.html"
+    />
+    <meta
+      property="og:image"
+      content="https://grep-many.github.io/thread-vault-cli/assets/img/icon-512.png"
+    />
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="Download Thread Vault CLI — Cyberpunk DM Console">
-  <meta property="og:description"
-    content="Download Thread Vault CLI v1.0.0 stable release for Windows, macOS, and Linux. Built with Python 3.12+ and Textual.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://grep-many.github.io/thread-vault-cli/downloads.html">
-  <meta property="og:image" content="https://grep-many.github.io/thread-vault-cli/assets/img/icon-512.png">
+    <!-- Canonical URL -->
+    <link
+      rel="canonical"
+      href="https://grep-many.github.io/thread-vault-cli/downloads.html"
+    />
 
-  <!-- Canonical URL -->
-  <link rel="canonical" href="https://grep-many.github.io/thread-vault-cli/downloads.html">
+    <title>Download — Thread Vault CLI</title>
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <link rel="manifest" href="manifest.json" />
+  </head>
 
-  <title>Download — Thread Vault CLI</title>
-  <link rel="stylesheet" href="assets/css/main.css">
-  <link rel="manifest" href="manifest.json">
-</head>
+  <body>
+    <div class="scanline" aria-hidden="true"></div>
 
-<body>
-  <div class="scanline" aria-hidden="true"></div>
-
-  <nav class="nav" role="navigation" aria-label="Main navigation">
-    <div class="nav-inner">
-      <a class="nav-logo" href="index.html">◈ THREAD VAULT CLI</a>
-      <div class="nav-links">
-        <a href="index.html#features">Features</a>
-        <a href="index.html#modes">Modes</a>
-        <a href="index.html#architecture">Architecture</a>
-        <a href="docs/quickstart.html">Quickstart</a>
-        <a href="docs/authentication.html">Auth</a>
-        <a href="docs/usage.html">Usage</a>
-        <a href="docs/faq.html">FAQ</a>
-        <a href="docs/platform-setup.html">Setup</a>
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+      <div class="nav-inner">
+        <a class="nav-logo" href="index.html">◈ THREAD VAULT CLI</a>
+        <div class="nav-links">
+          <a href="index.html#features">Features</a>
+          <a href="index.html#modes">Modes</a>
+          <a href="index.html#architecture">Architecture</a>
+          <a href="docs/quickstart.html">Quickstart</a>
+          <a href="docs/authentication.html">Auth</a>
+          <a href="docs/usage.html">Usage</a>
+          <a href="docs/faq.html">FAQ</a>
+          <a href="docs/platform-setup.html">Setup</a>
+        </div>
+        <button
+          class="nav-hamburger"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="nav-drawer"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <a class="nav-cta" href="downloads.html">⬇ Download</a>
       </div>
-            <button class="nav-hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-drawer">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <a class="nav-cta" href="downloads.html">⬇ Download</a>
-    </div>
-  </nav>
-  <nav class="nav-drawer" id="nav-drawer" aria-label="Mobile navigation">
-        <a href="index.html#features">Features</a>
-        <a href="index.html#modes">Modes</a>
-        <a href="index.html#architecture">Architecture</a>
-        <a href="docs/quickstart.html">Quickstart</a>
-        <a href="docs/authentication.html">Auth</a>
-        <a href="docs/usage.html">Usage</a>
-        <a href="docs/faq.html">FAQ</a>
-        <a href="docs/platform-setup.html">Setup</a>
-        <a href="downloads.html" class="nav-drawer-cta">⬇ Download</a>
-  </nav>
+    </nav>
+    <nav class="nav-drawer" id="nav-drawer" aria-label="Mobile navigation">
+      <a href="index.html#features">Features</a>
+      <a href="index.html#modes">Modes</a>
+      <a href="index.html#architecture">Architecture</a>
+      <a href="docs/quickstart.html">Quickstart</a>
+      <a href="docs/authentication.html">Auth</a>
+      <a href="docs/usage.html">Usage</a>
+      <a href="docs/faq.html">FAQ</a>
+      <a href="docs/platform-setup.html">Setup</a>
+      <a href="downloads.html" class="nav-drawer-cta">⬇ Download</a>
+    </nav>
 
-  <div style="padding-top:64px;">
-    <section style="padding-top:4rem;">
-      <div class="section-inner">
-        <div class="breadcrumb" style="margin-bottom:2rem;"><a href="index.html">Home</a> › Downloads</div>
-
-        <div class="download-hero reveal">
-          <div class="download-version">v1.0.0 STABLE</div>
-          <h1 class="download-title">Thread Vault CLI</h1>
-          <p class="download-meta">Python 3.12+ · Textual TUI · MIT License · ~280KB source</p>
-          <a class="download-btn" href="thread-vault-cli.zip" download>
-            ⬇ Download Source (ZIP)
-          </a>
-          <p style="margin-top:1.25rem;font-size:0.8rem;color:var(--text-dim);font-family:var(--font-mono);">
-            thread-vault-cli.zip · Latest release · All platforms
-          </p>
-        </div>
-
-        <!-- Install methods -->
-        <h2 class="section-title reveal" style="margin-bottom:1rem;">Installation Methods</h2>
-        <p class="section-desc reveal" style="margin-bottom:2rem;">Thread Vault CLI is distributed as source code.
-          Install with <code>uv</code> (recommended) or standard <code>pip</code>.</p>
-
-        <div class="two-col reveal">
-          <div>
-            <h3 style="font-family:var(--font-ui);font-size:1rem;font-weight:700;color:var(--cyan);margin-bottom:1rem;">
-              Method 1 — uv (Recommended)</h3>
-            <div class="code-block">
-              <div class="code-header"><span>BASH — ALL PLATFORMS</span><button class="code-copy">COPY</button></div>
-              <div class="code-body"><span class="cmd-comment"># Install uv if not present</span>
-                <span class="cmd-prompt">$</span> curl -LsSf https://astral.sh/uv/install.sh | sh
-
-                <span class="cmd-comment"># Clone &amp; setup</span>
-                <span class="cmd-prompt">$</span> git clone https://github.com/grep-many/thread-vault-cli.git
-                <span class="cmd-prompt">$</span> cd thread-vault-cli
-                <span class="cmd-prompt">$</span> uv sync
-                <span class="cmd-prompt">$</span> uv run playwright install --with-deps chromium
-
-                <span class="cmd-comment"># Launch</span>
-                <span class="cmd-prompt">$</span> uv run python -m app
-              </div>
-            </div>
+    <div style="padding-top: 64px">
+      <section style="padding-top: 4rem">
+        <div class="section-inner">
+          <div class="breadcrumb" style="margin-bottom: 2rem">
+            <a href="index.html">Home</a> › Downloads
           </div>
-          <div>
-            <h3 style="font-family:var(--font-ui);font-size:1rem;font-weight:700;color:var(--cyan);margin-bottom:1rem;">
-              Method 2 — pip + venv</h3>
-            <div class="code-block">
-              <div class="code-header"><span>BASH — ALL PLATFORMS</span><button class="code-copy">COPY</button></div>
-              <div class="code-body"><span class="cmd-comment"># Requires Python 3.12+</span>
-                <span class="cmd-prompt">$</span> python -m venv .venv
-                <span class="cmd-prompt">$</span> source .venv/bin/activate
-                <span class="cmd-comment"># Windows: .venv\Scripts\activate</span>
 
-                <span class="cmd-prompt">$</span> pip install textual httpx pydantic orjson rich typer playwright
-                <span class="cmd-prompt">$</span> playwright install chromium
-
-                <span class="cmd-comment"># Launch</span>
-                <span class="cmd-prompt">$</span> python -m app
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Dependencies -->
-        <h2 class="section-title reveal" style="margin:3rem 0 1rem;">Dependencies</h2>
-        <div class="cards-grid reveal" style="margin-bottom:3rem;">
-          <div class="card">
-            <span class="card-icon">🖥</span>
-            <h3 class="card-title">textual ≥0.61.0</h3>
-            <p class="card-desc">Modern TUI framework — powers the entire interactive terminal interface including
-              screens, widgets, CSS theming, and event routing.</p>
-          </div>
-          <div class="card">
-            <span class="card-icon">🌐</span>
-            <h3 class="card-title">httpx ≥0.27.0</h3>
-            <p class="card-desc">Async HTTP client for all Instagram API requests. Handles session cookies, CSRF tokens,
-              and error classification.</p>
-          </div>
-          <div class="card">
-            <span class="card-icon">✅</span>
-            <h3 class="card-title">pydantic ≥2.7.0</h3>
-            <p class="card-desc">Data validation for session models, scrape states, and all API response schemas.</p>
-          </div>
-          <div class="card">
-            <span class="card-icon">⚡</span>
-            <h3 class="card-title">orjson ≥3.10.0</h3>
-            <p class="card-desc">High-performance JSON serialization for cache reads/writes and API response parsing.
+          <div class="download-hero reveal">
+            <div class="download-version">v1.0.0 STABLE</div>
+            <h1 class="download-title">Thread Vault CLI</h1>
+            <p class="download-meta">
+              Python 3.13+ · Textual TUI · MIT License · ~280KB source
+            </p>
+            <a class="download-btn" href="thread-vault-cli.zip" download>
+              ⬇ Download Source (ZIP)
+            </a>
+            <p
+              style="
+                margin-top: 1.25rem;
+                font-size: 0.8rem;
+                color: var(--text-dim);
+                font-family: var(--font-mono);
+              "
+            >
+              thread-vault-cli.zip · Latest release · All platforms
             </p>
           </div>
-          <div class="card">
-            <span class="card-icon">🎨</span>
-            <h3 class="card-title">rich ≥13.7.0</h3>
-            <p class="card-desc">Rich text and formatting library used for console output, table rendering, and syntax
-              highlighting in the TUI.</p>
-          </div>
-          <div class="card">
-            <span class="card-icon">🌍</span>
-            <h3 class="card-title">playwright ≥1.40.0</h3>
-            <p class="card-desc">Browser automation for GUI login mode. Opens a headed Chromium window in a background
-              thread to capture Instagram session cookies.</p>
-          </div>
-        </div>
 
-        <!-- Version history -->
-        <h2 class="section-title reveal" style="margin-bottom:2rem;">Release Notes</h2>
-        <div class="reveal">
-          <div class="card" style="margin-bottom:1rem;">
-            <div style="display:flex;align-items:center;gap:1rem;margin-bottom:0.75rem;">
-              <span
-                style="font-family:var(--font-mono);font-size:0.75rem;color:var(--cyan);background:var(--cyan-faint);border:1px solid var(--border-glow);padding:0.2rem 0.6rem;border-radius:2px;">v1.0.0
-                CURRENT</span>
-              <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-dim);">June 2026</span>
+          <!-- Install methods -->
+          <h2 class="section-title reveal" style="margin-bottom: 1rem">
+            Installation Methods
+          </h2>
+          <p class="section-desc reveal" style="margin-bottom: 2rem">
+            Thread Vault CLI is distributed as source code. Install with
+            <code>uv</code> (recommended) or standard <code>pip</code>.
+          </p>
+
+          <div class="two-col reveal">
+            <div>
+              <h3
+                style="
+                  font-family: var(--font-ui);
+                  font-size: 1rem;
+                  font-weight: 700;
+                  color: var(--cyan);
+                  margin-bottom: 1rem;
+                "
+              >
+                Method 1 — uv (Recommended)
+              </h3>
+              <div class="code-block">
+                <div class="code-header">
+                  <span>BASH — ALL PLATFORMS</span
+                  ><button class="code-copy">COPY</button>
+                </div>
+                <div class="code-body">
+                  <span class="cmd-comment"># Install uv if not present</span>
+                  <span class="cmd-prompt">$</span> curl -LsSf
+                  https://astral.sh/uv/install.sh | sh
+
+                  <span class="cmd-comment"># Clone &amp; setup</span>
+                  <span class="cmd-prompt">$</span> git clone
+                  https://github.com/grep-many/thread-vault-cli.git
+                  <span class="cmd-prompt">$</span> cd thread-vault-cli
+                  <span class="cmd-prompt">$</span> uv sync
+                  <span class="cmd-prompt">$</span> uv run playwright install
+                  --with-deps chromium
+
+                  <span class="cmd-comment"># Launch</span>
+                  <span class="cmd-prompt">$</span> uv run python -m app
+                </div>
+              </div>
             </div>
-            <ul style="font-size:0.88rem;color:var(--text-mid);line-height:2;padding-left:1.5rem;">
-              <li>Replaced pywebview with Playwright for cross-platform browser auth</li>
-              <li>Added threaded Playwright login — never blocks the Textual event loop</li>
-              <li>Inbox probe for session validation (more reliable than /current_user/ endpoint)</li>
-              <li>SQLite WAL mode with 5-second busy timeout and PRAGMA synchronous=NORMAL</li>
-              <li>Async queue-based pipeline with concurrent scrape + unsend workers</li>
-              <li>RateLimitManager with 5-stage exponential backoff and ±20% jitter</li>
-              <li>Complete 23-test offline suite with anyio + pytest</li>
-              <li>Session data isolation — zero persistence after logout/exit</li>
-            </ul>
+            <div>
+              <h3
+                style="
+                  font-family: var(--font-ui);
+                  font-size: 1rem;
+                  font-weight: 700;
+                  color: var(--cyan);
+                  margin-bottom: 1rem;
+                "
+              >
+                Method 2 — pip + venv
+              </h3>
+              <div class="code-block">
+                <div class="code-header">
+                  <span>BASH — ALL PLATFORMS</span
+                  ><button class="code-copy">COPY</button>
+                </div>
+                <div class="code-body">
+                  <span class="cmd-comment"># Requires Python 3.13+</span>
+                  <span class="cmd-prompt">$</span> python -m venv .venv
+                  <span class="cmd-prompt">$</span> source .venv/bin/activate
+                  <span class="cmd-comment"
+                    ># Windows: .venv\Scripts\activate</span
+                  >
+
+                  <span class="cmd-prompt">$</span> pip install textual httpx
+                  pydantic orjson rich typer playwright
+                  <span class="cmd-prompt">$</span> playwright install chromium
+
+                  <span class="cmd-comment"># Launch</span>
+                  <span class="cmd-prompt">$</span> python -m app
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dependencies -->
+          <h2 class="section-title reveal" style="margin: 3rem 0 1rem">
+            Dependencies
+          </h2>
+          <div class="cards-grid reveal" style="margin-bottom: 3rem">
+            <div class="card">
+              <span class="card-icon">🖥</span>
+              <h3 class="card-title">textual ≥0.61.0</h3>
+              <p class="card-desc">
+                Modern TUI framework — powers the entire interactive terminal
+                interface including screens, widgets, CSS theming, and event
+                routing.
+              </p>
+            </div>
+            <div class="card">
+              <span class="card-icon">🌐</span>
+              <h3 class="card-title">httpx ≥0.27.0</h3>
+              <p class="card-desc">
+                Async HTTP client for all Instagram API requests. Handles
+                session cookies, CSRF tokens, and error classification.
+              </p>
+            </div>
+            <div class="card">
+              <span class="card-icon">✅</span>
+              <h3 class="card-title">pydantic ≥2.7.0</h3>
+              <p class="card-desc">
+                Data validation for session models, scrape states, and all API
+                response schemas.
+              </p>
+            </div>
+            <div class="card">
+              <span class="card-icon">⚡</span>
+              <h3 class="card-title">orjson ≥3.10.0</h3>
+              <p class="card-desc">
+                High-performance JSON serialization for cache reads/writes and
+                API response parsing.
+              </p>
+            </div>
+            <div class="card">
+              <span class="card-icon">🎨</span>
+              <h3 class="card-title">rich ≥13.7.0</h3>
+              <p class="card-desc">
+                Rich text and formatting library used for console output, table
+                rendering, and syntax highlighting in the TUI.
+              </p>
+            </div>
+            <div class="card">
+              <span class="card-icon">🌍</span>
+              <h3 class="card-title">playwright ≥1.40.0</h3>
+              <p class="card-desc">
+                Browser automation for GUI login mode. Opens a headed Chromium
+                window in a background thread to capture Instagram session
+                cookies.
+              </p>
+            </div>
+          </div>
+
+          <!-- Version history -->
+          <h2 class="section-title reveal" style="margin-bottom: 2rem">
+            Release Notes
+          </h2>
+          <div class="reveal">
+            <div class="card" style="margin-bottom: 1rem">
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 1rem;
+                  margin-bottom: 0.75rem;
+                "
+              >
+                <span
+                  style="
+                    font-family: var(--font-mono);
+                    font-size: 0.75rem;
+                    color: var(--cyan);
+                    background: var(--cyan-faint);
+                    border: 1px solid var(--border-glow);
+                    padding: 0.2rem 0.6rem;
+                    border-radius: 2px;
+                  "
+                  >v1.0.0 CURRENT</span
+                >
+                <span
+                  style="
+                    font-family: var(--font-mono);
+                    font-size: 0.7rem;
+                    color: var(--text-dim);
+                  "
+                  >June 2026</span
+                >
+              </div>
+              <ul
+                style="
+                  font-size: 0.88rem;
+                  color: var(--text-mid);
+                  line-height: 2;
+                  padding-left: 1.5rem;
+                "
+              >
+                <li>
+                  Replaced pywebview with Playwright for cross-platform browser
+                  auth
+                </li>
+                <li>
+                  Added threaded Playwright login — never blocks the Textual
+                  event loop
+                </li>
+                <li>
+                  Inbox probe for session validation (more reliable than
+                  /current_user/ endpoint)
+                </li>
+                <li>
+                  SQLite WAL mode with 5-second busy timeout and PRAGMA
+                  synchronous=NORMAL
+                </li>
+                <li>
+                  Async queue-based pipeline with concurrent scrape + unsend
+                  workers
+                </li>
+                <li>
+                  RateLimitManager with 5-stage exponential backoff and ±20%
+                  jitter
+                </li>
+                <li>Complete 23-test offline suite with anyio + pytest</li>
+                <li>
+                  Session data isolation — zero persistence after logout/exit
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Verify install -->
+          <h2 class="section-title reveal" style="margin: 3rem 0 1rem">
+            Verify Installation
+          </h2>
+          <div class="code-block reveal">
+            <div class="code-header">
+              <span>VERIFICATION</span><button class="code-copy">COPY</button>
+            </div>
+            <div class="code-body">
+              <span class="cmd-comment"
+                ># Run the full test suite (23 tests, fully offline)</span
+              >
+              <span class="cmd-prompt">$</span> uv run pytest
+
+              <span class="cmd-comment"># Expected output</span>
+              <span class="cmd-comment"
+                ># ======================== 23 passed in X.Xs
+                =========================</span
+              >
+
+              <span class="cmd-comment"
+                ># Check Python version (requires 3.13+)</span
+              >
+              <span class="cmd-prompt">$</span> python --version
+            </div>
+          </div>
+
+          <div class="privacy-box reveal" style="margin-top: 2rem">
+            <span class="privacy-icon">🛡</span>
+            <div class="privacy-text">
+              <strong>Security note:</strong> Thread Vault CLI is distributed as
+              open-source MIT-licensed code. Review the source in
+              <code>app/</code> before use. The application makes outbound
+              requests exclusively to <code>www.instagram.com</code> — no
+              telemetry, no analytics, no third-party data sharing.
+            </div>
           </div>
         </div>
-
-        <!-- Verify install -->
-        <h2 class="section-title reveal" style="margin:3rem 0 1rem;">Verify Installation</h2>
-        <div class="code-block reveal">
-          <div class="code-header"><span>VERIFICATION</span><button class="code-copy">COPY</button></div>
-          <div class="code-body"><span class="cmd-comment"># Run the full test suite (23 tests, fully offline)</span>
-            <span class="cmd-prompt">$</span> uv run pytest
-
-            <span class="cmd-comment"># Expected output</span>
-            <span class="cmd-comment"># ======================== 23 passed in X.Xs =========================</span>
-
-            <span class="cmd-comment"># Check Python version (requires 3.12+)</span>
-            <span class="cmd-prompt">$</span> python --version
-          </div>
-        </div>
-
-        <div class="privacy-box reveal" style="margin-top:2rem;">
-          <span class="privacy-icon">🛡</span>
-          <div class="privacy-text">
-            <strong>Security note:</strong> Thread Vault CLI is distributed as open-source MIT-licensed code. Review the
-            source in <code>app/</code> before use. The application makes outbound requests exclusively to
-            <code>www.instagram.com</code> — no telemetry, no analytics, no third-party data sharing.
-          </div>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <footer>
-    <div class="footer-inner">
-      <div class="footer-logo">◈ THREAD VAULT CLI v1.0.0</div>
-      <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="docs/quickstart.html">Quickstart</a>
-        <a href="docs/faq.html">FAQ</a>
-        <a href="docs/platform-setup.html">Setup</a>
-        <a href="docs/privacy.html">Privacy</a>
-      </div>
-      <div class="footer-meta">MIT LICENSE — BUILT WITH PYTHON + TEXTUAL</div>
+      </section>
     </div>
-  </footer>
 
-  <script src="assets/js/main.js"></script>
-</body>
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-logo">◈ THREAD VAULT CLI v1.0.0</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="docs/quickstart.html">Quickstart</a>
+          <a href="docs/faq.html">FAQ</a>
+          <a href="docs/platform-setup.html">Setup</a>
+          <a href="docs/privacy.html">Privacy</a>
+        </div>
+        <div class="footer-meta">MIT LICENSE — BUILT WITH PYTHON + TEXTUAL</div>
+      </div>
+    </footer>
 
+    <script src="assets/js/main.js"></script>
+  </body>
 </html>

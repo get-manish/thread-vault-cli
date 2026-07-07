@@ -1,6 +1,6 @@
 # THREAD VAULT CLI ◈ Cyberpunk Intelligence DM Console
 
-![Python](https://img.shields.io/badge/Python-3.12%2B-blue?logo=python)
+![Python](https://img.shields.io/badge/Python-3.13%2B-blue?logo=python)
 ![Textual](https://img.shields.io/badge/Textual-TUI-00e5c8)
 ![HTTPX](https://img.shields.io/badge/HTTPX-0.27+-purple)
 ![Pydantic](https://img.shields.io/badge/Pydantic-2.7+-e92063)
@@ -11,21 +11,21 @@
 ![Ruff](https://img.shields.io/badge/Ruff-Linting-D7FF64)
 ![License](https://img.shields.io/badge/License-MIT-blue)
 
-**Thread Vault CLI** is a terminal-based intelligence console written in Python using the modern **Textual** TUI framework. It provides a cyber-themed, fully responsive dashboard for auditing, inspecting, archiving, and programmatically unsending Direct Messages (DMs) from Instagram. 
+**Thread Vault CLI** is a terminal-based intelligence console written in Python using the modern **Textual** TUI framework. It provides a cyber-themed, fully responsive dashboard for auditing, inspecting, archiving, and programmatically unsending Direct Messages (DMs) from Instagram.
 
 ```
-████████╗██╗  ██╗██████╗ ███████╗ █████╗ ██████╗ 
+████████╗██╗  ██╗██████╗ ███████╗ █████╗ ██████╗
 ╚══██╔══╝██║  ██║██╔══██╗██╔════╝██╔══██╗██╔══██╗
    ██║   ███████║██████╔╝█████╗  ███████║██║  ██║
    ██║   ██╔══██║██╔══██╗██╔══╝  ██╔══██║██║  ██║
    ██║   ██║  ██║██║  ██║███████╗██║  ██║██████╔╝
-   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═════╝ 
+   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═════╝
           ██╗   ██╗ █████╗ ██╗   ██╗██╗  ████████╗
           ██║   ██║██╔══██╗██║   ██║██║  ╚══██╔══╝
-          ██║   ██║███████║██║   ██║██║     ██║   
-          ╚██╗ ██╔╝██╔══██║██║   ██║██║     ██║   
-           ╚████╔╝ ██║  ██║╚██████╔╝███████╗██║   
-            ╚═══╝  ╚═╝  ╚═╝ ╚═════╝ ╚══════╝╚═╝   
+          ██║   ██║███████║██║   ██║██║     ██║
+          ╚██╗ ██╔╝██╔══██║██║   ██║██║     ██║
+           ╚████╔╝ ██║  ██║╚██████╔╝███████╗██║
+            ╚═══╝  ╚═╝  ╚═╝ ╚═════╝ ╚══════╝╚═╝
 ```
 
 Designed to deliver complete data privacy control, it fetches, filters, and processes Direct Messages locally in an offline SQLite database under strict **Session Data Isolation** rules, purging all cached items instantly upon logout or dashboard closure.
@@ -92,7 +92,7 @@ flowchart TD
     Queue -->|Consume messages| UnsendWorker
     ScraperWorker -->|API Calls| HTTP
     UnsendWorker -->|API Calls| HTTP
-    
+
     ScraperWorker -->|Archival write| DB
     UnsendWorker -->|Mark deleted| DB
     UnsendWorker -->|Wait on Limit| RLManager
@@ -126,30 +126,33 @@ Ensure you have **Python 3.14+** and **uv** installed.
 ## 📟 Usage Guide
 
 ### Launching the Console
+
 Run the main script through the python module:
+
 ```bash
 uv run python -m app
 ```
 
 ### 🗝️ Authentication
+
 - **Browser Authentication**: Press `A` or click `Launch Browser`. A Chromium browser window opens automatically. Log in to your Instagram account. The background capturer polls context cookies every 800ms, detects `sessionid` and `csrftoken` cookies, writes them atomically to `cache/session.json`, and shuts the browser.
 - **Session ID Authentication**: Press `B` or click `Paste Session ID`. Paste the `sessionid` cookie value retrieved from your web browser's DevTools console and press ENTER.
 
 ### 🕹️ Interface Controls
 
-| Key / Shortcut | Screen Context | Description |
-| :--- | :--- | :--- |
-| **`ctrl + c`** | Global | Immediately quit the application. |
-| **`escape`** | Screen Stack | Return to the previous screen. |
-| **`r`** | Thread Explorer | Reload the thread directory list fresh from the IG API. |
-| **`ctrl + f`** | Explorer / Dashboard | Focus the target search bar. |
-| **`1` / `2` / `3`** | Scope Selector | Choose Mode A, B, or C respectively. |
-| **`p`** | Scrape Dashboard | Start the Automatic Parallel Pipeline (Scrape + Unsend). |
-| **`s`** | Scrape Dashboard | Manually scrape conversation targets. |
-| **`u`** | Scrape Dashboard | Manually unsend checked messages in target table. |
-| **`space`** | Scrape Dashboard | Toggle selection on the highlighted table row. |
-| **`ctrl + a`** | Scrape Dashboard | Select or clear all filtered table items. |
-| **`x`** | Scrape Dashboard | Reset pagination cursors to start re-scraping from page 1. |
+| Key / Shortcut      | Screen Context       | Description                                                |
+| :------------------ | :------------------- | :--------------------------------------------------------- |
+| **`ctrl + c`**      | Global               | Immediately quit the application.                          |
+| **`escape`**        | Screen Stack         | Return to the previous screen.                             |
+| **`r`**             | Thread Explorer      | Reload the thread directory list fresh from the IG API.    |
+| **`ctrl + f`**      | Explorer / Dashboard | Focus the target search bar.                               |
+| **`1` / `2` / `3`** | Scope Selector       | Choose Mode A, B, or C respectively.                       |
+| **`p`**             | Scrape Dashboard     | Start the Automatic Parallel Pipeline (Scrape + Unsend).   |
+| **`s`**             | Scrape Dashboard     | Manually scrape conversation targets.                      |
+| **`u`**             | Scrape Dashboard     | Manually unsend checked messages in target table.          |
+| **`space`**         | Scrape Dashboard     | Toggle selection on the highlighted table row.             |
+| **`ctrl + a`**      | Scrape Dashboard     | Select or clear all filtered table items.                  |
+| **`x`**             | Scrape Dashboard     | Reset pagination cursors to start re-scraping from page 1. |
 
 ---
 
@@ -219,12 +222,15 @@ uv run pytest
 ### FAQ
 
 #### Q: Where is my scraped data stored?
-**A**: Scraped messages are stored locally in `data/vault.db` and *never* uploaded to external servers. They are fully deleted from your filesystem when you log out or exit the Scraping Dashboard.
+
+**A**: Scraped messages are stored locally in `data/vault.db` and _never_ uploaded to external servers. They are fully deleted from your filesystem when you log out or exit the Scraping Dashboard.
 
 #### Q: How do I export my scraped history before exiting?
-**A**: By design, Thread Vault CLI enforces strict **Session Data Isolation** and automatically sweeps all data upon exit. If you require backing up data permanently, you can extract the target rows directly from the SQLite database at `data/vault.db` *prior* to exiting the dashboard, or export items from your console.
+
+**A**: By design, Thread Vault CLI enforces strict **Session Data Isolation** and automatically sweeps all data upon exit. If you require backing up data permanently, you can extract the target rows directly from the SQLite database at `data/vault.db` _prior_ to exiting the dashboard, or export items from your console.
 
 #### Q: Playwright fails with "Executable doesn't exist"?
+
 **A**: Run `uv run playwright install chromium` to fetch the Chromium browser.
 
 ### Troubleshooting
